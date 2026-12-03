@@ -66,6 +66,8 @@ El laboratorio digital reúne desarrollos abiertos publicados en GitHub y recurs
 :::
 :::
 
+Si buscas más herramientas, revisa la selección de [recursos recomendados](recursos-recomendados.qmd): simulaciones, editores de moléculas, visualizadores de orbitales y tablas periódicas de otros sitios.
+
 ## Cómo utilizar estos recursos
 
 1. Identifica el recurso y sus objetivos de aprendizaje.

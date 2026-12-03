@@ -66,6 +66,8 @@ The digital laboratory brings together open developments published on GitHub and
 :::
 :::
 
+If you are looking for more tools, see the selection of [recommended resources](recommended-resources.qmd): simulations, molecule editors, orbital viewers and periodic tables from other sites.
+
 ## How to use these resources
 
 1. Identify the resource and its learning objectives.
