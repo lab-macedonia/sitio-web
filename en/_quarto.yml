@@ -56,6 +56,8 @@ website:
         href: animations.qmd
       - text: Science reference tables
         href: science-tables.qmd
+      - text: Recommended resources
+        href: recommended-resources.qmd
     right:
     - text: Español
       href: ../index.html

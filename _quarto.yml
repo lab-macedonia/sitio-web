@@ -67,6 +67,8 @@ website:
         href: animaciones.qmd
       - text: Tablas de referencia de ciencias
         href: tablas-ciencias.qmd
+      - text: Recursos recomendados
+        href: recursos-recomendados.qmd
     - text: Actualidad
       href: noticias.qmd
     right:

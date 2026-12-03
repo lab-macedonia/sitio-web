@@ -10,7 +10,7 @@ PAIRS = {  # español -> inglés
  'publicaciones.html':'publications.html','congresos.html':'conferences.html','tesistas.html':'theses.html',
  'perfil.html':'profile.html','contacto.html':'contact.html',
  'animaciones.html':'animations.html','tablas-ciencias.html':'science-tables.html','laboratorio-digital.html':'resources.html',
- 'colaboradores.html':'team.html',
+ 'colaboradores.html':'team.html','recursos-recomendados.html':'recommended-resources.html',
 }
 def url(rel):
     return BASE + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)

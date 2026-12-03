@@ -1,0 +1,247 @@
+[
+  {
+    "nombre": "ChemCollective",
+    "url": "https://chemcollective.org/",
+    "tema": "Química general y laboratorio",
+    "tipo": "Laboratorio virtual",
+    "espanol": false,
+    "nota": "Laboratorios virtuales, actividades basadas en escenarios, tutoriales y pruebas conceptuales para química general, de nivel escolar superior y universitario. Los materiales están en inglés y se publican con licencia Creative Commons de uso no comercial.",
+    "propio": {
+      "texto": "Simulaciones de ciencias del laboratorio, con guías docentes y relación con los Objetivos de Aprendizaje.",
+      "url": "https://lab-macedonia.github.io/simulaciones-quimica/",
+      "texto_en": "The laboratory's science simulations, with teacher guides mapped to the Chilean curriculum's learning objectives.",
+      "url_en": "https://lab-macedonia.github.io/simulaciones-quimica/simulaciones/index.en.html"
+    },
+    "nota_en": "Virtual labs, scenario-based activities, tutorials and concept tests for general chemistry, at upper-school and university level. The materials are in English and published under a non-commercial Creative Commons license."
+  },
+  {
+    "nombre": "Chemix",
+    "url": "https://chemix.org/",
+    "tema": "Química general y laboratorio",
+    "tipo": "Diagramas de montajes",
+    "espanol": false,
+    "nota": "Editor en línea para dibujar aparatos y montajes de laboratorio a partir de plantillas, pensado para estudiantes y docentes. Está en inglés y tiene una versión gratuita y planes de pago, así que conviene revisar qué incluye cada una.",
+    "propio": {
+      "texto": "Montajes de laboratorio, en español y con un modo actividad de revisión automática.",
+      "url": "https://lab-macedonia.github.io/montajes-laboratorio/",
+      "texto_en": "Laboratory setups, in Spanish and with an activity mode that checks answers automatically."
+    },
+    "nota_en": "Online editor for drawing laboratory apparatus and setups from templates, designed for students and teachers. It is in English and has a free version and paid plans, so check what each one includes."
+  },
+  {
+    "nombre": "PhET Simulaciones Interactivas",
+    "url": "https://phet.colorado.edu/es/",
+    "tema": "Química general y laboratorio",
+    "tipo": "Simulaciones",
+    "espanol": true,
+    "nota": "Simulaciones interactivas gratuitas de física, química, biología, ciencias de la tierra y matemáticas, de la Universidad de Colorado Boulder. Disponibles en español.",
+    "propio": {
+      "texto": "Simulaciones de ciencias del laboratorio, con guías docentes y relación con los Objetivos de Aprendizaje.",
+      "url": "https://lab-macedonia.github.io/simulaciones-quimica/",
+      "texto_en": "The laboratory's science simulations, with teacher guides mapped to the Chilean curriculum's learning objectives.",
+      "url_en": "https://lab-macedonia.github.io/simulaciones-quimica/simulaciones/index.en.html"
+    },
+    "nombre_en": "PhET Interactive Simulations",
+    "nota_en": "Free interactive simulations in physics, chemistry, biology, earth science and mathematics, from the University of Colorado Boulder. Available in Spanish."
+  },
+  {
+    "nombre": "Javalab",
+    "url": "https://javalab.org/en/",
+    "tema": "Química general y laboratorio",
+    "tipo": "Simulaciones",
+    "espanol": true,
+    "nota": "Simulaciones de ciencias (electricidad, mecánica, química, astronomía, biología y matemáticas), además de sensores y programación, con recursos para preparar clases. El sitio está disponible en varios idiomas, entre ellos el español.",
+    "propio": {
+      "texto": "Simulaciones de ciencias del laboratorio, con guías docentes y relación con los Objetivos de Aprendizaje.",
+      "url": "https://lab-macedonia.github.io/simulaciones-quimica/",
+      "texto_en": "The laboratory's science simulations, with teacher guides mapped to the Chilean curriculum's learning objectives.",
+      "url_en": "https://lab-macedonia.github.io/simulaciones-quimica/simulaciones/index.en.html"
+    },
+    "nota_en": "Science simulations (electricity, mechanics, chemistry, astronomy, biology and mathematics), plus sensors and programming, with resources for planning lessons. The site is available in several languages, including Spanish."
+  },
+  {
+    "nombre": "MolDraw",
+    "url": "https://moldraw.com/",
+    "tema": "Moléculas y química orgánica",
+    "tipo": "Editor de moléculas",
+    "espanol": false,
+    "nota": "Editor gratuito que funciona en el navegador para dibujar estructuras 2D y reacciones, con visor 3D y herramientas de SMILES. Exporta a PNG, SVG, PDF, MOL y SMILES. El sitio está en inglés.",
+    "propio": {
+      "texto": "Dibujador de moléculas 2D, con nomenclatura IUPAC en español, masa molar y exportación a PNG y SVG.",
+      "url": "https://lab-macedonia.github.io/dibujador-moleculas/",
+      "texto_en": "The laboratory's 2D molecule drawer, with IUPAC names in Spanish, molar mass and PNG and SVG export."
+    },
+    "nota_en": "Free browser-based editor for drawing 2D structures and reactions, with a 3D viewer and SMILES tools. It exports to PNG, SVG, PDF, MOL and SMILES. The site is in English."
+  },
+  {
+    "nombre": "Ketcher (demostración de EPAM)",
+    "url": "https://lifescience.opensource.epam.com/KetcherDemoSA/index.html",
+    "tema": "Moléculas y química orgánica",
+    "tipo": "Editor de moléculas",
+    "espanol": false,
+    "nota": "Editor de estructuras químicas que se ejecuta en el navegador, en la demostración publicada por EPAM.",
+    "propio": {
+      "texto": "Dibujador de moléculas 2D, con nomenclatura IUPAC en español, masa molar y exportación a PNG y SVG.",
+      "url": "https://lab-macedonia.github.io/dibujador-moleculas/",
+      "texto_en": "The laboratory's 2D molecule drawer, with IUPAC names in Spanish, molar mass and PNG and SVG export."
+    },
+    "nombre_en": "Ketcher (EPAM demo)",
+    "nota_en": "Chemical structure editor that runs in the browser, in the demo published by EPAM."
+  },
+  {
+    "nombre": "MolView",
+    "url": "https://app.molview.com/",
+    "tema": "Moléculas y química orgánica",
+    "tipo": "Editor de moléculas",
+    "espanol": false,
+    "nota": "Aplicación web para crear diagramas químicos y visualizar modelos moleculares, orientada a la educación.",
+    "propio": {
+      "texto": "Modelos de química en realidad aumentada, con moléculas de ácidos carboxílicos.",
+      "url": "https://lab-macedonia.github.io/quimica-ar/",
+      "texto_en": "Chemistry models in augmented reality, with carboxylic acid molecules."
+    },
+    "nota_en": "Web application for creating chemical diagrams and viewing molecular models, aimed at education."
+  },
+  {
+    "nombre": "ChemTube3D",
+    "url": "https://www.chemtube3d.com/",
+    "tema": "Moléculas y química orgánica",
+    "tipo": "Animaciones 3D",
+    "espanol": false,
+    "nota": "Animaciones y estructuras 3D interactivas de química orgánica e inorgánica, enlace, polímeros y seguridad en el laboratorio, para el nivel preuniversitario y universitario. Está en inglés y se publica con licencia Creative Commons de uso no comercial.",
+    "propio": {
+      "texto": "Animaciones de química orgánica sobre isomería, conformaciones y estereoquímica, en español.",
+      "url": "animaciones.html",
+      "texto_en": "The laboratory's organic chemistry animations on isomerism, conformations and stereochemistry (in Spanish).",
+      "url_en": "animations.html"
+    },
+    "nota_en": "Interactive 3D animations and structures covering organic and inorganic chemistry, bonding, polymers and laboratory safety, for pre-university and university level. It is in English and published under a non-commercial Creative Commons license."
+  },
+  {
+    "nombre": "A Slice of Curiosity: orbitales con Metropolis",
+    "url": "https://asliceofcuriosity.fr/assets/atom/orbitalsApp-Metropolis.html",
+    "tema": "Estructura atómica y orbitales",
+    "tipo": "Visualizador 3D",
+    "espanol": false,
+    "nota": "Visualizador 3D de orbitales atómicos que genera la nube de puntos con el algoritmo de Metropolis. Se rota con el ratón, se acerca con la rueda y se cambia de orbital con las flechas. Está en inglés.",
+    "nombre_en": "A Slice of Curiosity: orbitals with Metropolis",
+    "nota_en": "3D viewer of atomic orbitals that builds the point cloud with the Metropolis algorithm. Rotate with the mouse, zoom with the wheel and change orbital with the arrow keys. It is in English."
+  },
+  {
+    "nombre": "Electron Orbital Simulator",
+    "url": "http://electronorbitalsimulator.com/",
+    "tema": "Estructura atómica y orbitales",
+    "tipo": "Visualizador 3D",
+    "espanol": false,
+    "nota": "Muestra en 3D el átomo del elemento elegido, como nube electrónica simplificada o como modelo de Bohr, junto con su configuración electrónica. En la vista de nube se pueden ver orbitales individuales. Está en inglés.",
+    "propio": {
+      "texto": "Tablas de referencia de ciencias, con configuración electrónica y átomo animado de los 118 elementos.",
+      "url": "tablas-ciencias.html",
+      "texto_en": "Science reference tables, with electron configuration and an animated atom for the 118 elements.",
+      "url_en": "science-tables.html"
+    },
+    "nota_en": "Shows the chosen element's atom in 3D, either as a simplified electron cloud or as a Bohr model, together with its electron configuration. In the cloud view you can see individual orbitals. It is in English."
+  },
+  {
+    "nombre": "ElectronVisualized",
+    "url": "https://electronvisual.org/",
+    "tema": "Estructura atómica y orbitales",
+    "tipo": "Visualizador 3D",
+    "espanol": false,
+    "nota": "Muestra en 3D la densidad electrónica, los orbitales HOMO/LUMO y los orbitales atómicos, calculados con métodos DFT (GPAW y PySCF), y tiene un constructor de moléculas con realidad aumentada. La versión básica es gratuita y el sitio está en inglés.",
+    "nota_en": "Shows electron density, HOMO/LUMO orbitals and atomic orbitals in 3D, calculated with DFT methods (GPAW and PySCF), and has a molecule builder with augmented reality. The basic version is free and the site is in English."
+  },
+  {
+    "nombre": "Orbitales del átomo de hidrógeno (Kavang)",
+    "url": "https://www.kavang.com/atom",
+    "tema": "Estructura atómica y orbitales",
+    "tipo": "Visualizador 3D",
+    "espanol": false,
+    "nota": "Visualizador de orbitales del átomo de hidrógeno a partir de la densidad de probabilidad, donde se ajustan los números cuánticos n, l y m y se pueden hacer cortes por planos. Incluye explicaciones del muestreo. Está en inglés.",
+    "nombre_en": "Hydrogen atom orbitals (Kavang)",
+    "nota_en": "Viewer for hydrogen atom orbitals based on probability density, where you adjust the quantum numbers n, l and m and can cut through planes. It includes explanations of the sampling. It is in English."
+  },
+  {
+    "nombre": "Simulador de orbitales (GuateQuímica)",
+    "url": "https://guatequimica.com/orbsim/sorbital3.html",
+    "tema": "Estructura atómica y orbitales",
+    "tipo": "Visualizador 3D",
+    "espanol": true,
+    "nota": "Orbitales del átomo de hidrógeno en 3D según los números cuánticos n, l y m que se elijan, con la función radial R(r) y la función de onda ψ de cada uno. La interfaz está en español.",
+    "nombre_en": "Orbital simulator (GuateQuímica)",
+    "nota_en": "Hydrogen atom orbitals in 3D for the quantum numbers n, l and m you choose, with the radial function R(r) and the wave function ψ of each one. The interface is in Spanish."
+  },
+  {
+    "nombre": "Periodic Table 3D (donghwi)",
+    "url": "https://periodic.donghwi.dev/",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": false,
+    "nota": "Tabla periódica para explorar de forma interactiva en 3D. El sitio está en inglés.",
+    "nota_en": "Periodic table to explore interactively in 3D. The site is in English."
+  },
+  {
+    "nombre": "Periodic Table (Google Arts & Experiments)",
+    "url": "https://artsexperiments.withgoogle.com/periodic-table/",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": false,
+    "nota": "Proyecto de Google Arts & Experiments que presenta los elementos químicos en 3D. Está en inglés y necesita un navegador con soporte para gráficos 3D.",
+    "nota_en": "Google Arts & Experiments project that presents the chemical elements in 3D. It is in English and needs a browser that supports 3D graphics."
+  },
+  {
+    "nombre": "3D Periodic Table (GraphOverflow)",
+    "url": "https://graphoverflow.com/graphs/3d-periodic-table.html",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": false,
+    "nota": "Tabla periódica interactiva en 3D, hecha con Three.js, que al elegir un elemento pasa a una vista del átomo con el modelo de Bohr simplificado. Está en inglés.",
+    "nota_en": "Interactive 3D periodic table, built with Three.js, which switches to a view of the atom with the simplified Bohr model when you choose an element. It is in English."
+  },
+  {
+    "nombre": "Tabla periódica de PubChem",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": false,
+    "nota": "Tabla periódica de PubChem (NCBI) con vistas de tabla, lista y juego para practicar nombres y símbolos, y enlaces a la ficha de cada elemento con más datos. Los datos se pueden descargar. Está en inglés.",
+    "propio": {
+      "texto": "Tablas de referencia de ciencias, con 118 elementos, propiedades periódicas y átomo animado.",
+      "url": "tablas-ciencias.html",
+      "texto_en": "Science reference tables, with 118 elements, periodic properties and an animated atom.",
+      "url_en": "science-tables.html"
+    },
+    "nombre_en": "PubChem Periodic Table",
+    "nota_en": "PubChem's (NCBI) periodic table, with table, list and game views for practicing names and symbols, and links to a page for each element with more data. The data can be downloaded. It is in English."
+  },
+  {
+    "nombre": "Ptable",
+    "url": "https://ptable.com/#",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": true,
+    "nota": "Tabla periódica interactiva con propiedades, estados de oxidación, tendencias periódicas, orbitales en 3D, isótopos y herramientas para combinar compuestos. Disponible en decenas de idiomas, entre ellos el español.",
+    "propio": {
+      "texto": "Tablas de referencia de ciencias, con 118 elementos, propiedades periódicas y átomo animado.",
+      "url": "tablas-ciencias.html",
+      "texto_en": "Science reference tables, with 118 elements, periodic properties and an animated atom.",
+      "url_en": "science-tables.html"
+    },
+    "nota_en": "Interactive periodic table with properties, oxidation states, periodic trends, 3D orbitals, isotopes and tools for combining compounds. Available in dozens of languages, including Spanish."
+  },
+  {
+    "nombre": "Zperiod",
+    "url": "https://zperiod.app/?lang=es",
+    "tema": "Tablas periódicas",
+    "tipo": "Tabla periódica interactiva",
+    "espanol": true,
+    "nota": "Tabla periódica gratuita con los 118 elementos, modelos atómicos 3D, configuraciones electrónicas, estados de oxidación, isótopos y referencia de iones, más herramientas como balanceador de ecuaciones, masa molar, tabla de solubilidad y generador de hojas de ejercicios. Disponible en más de 40 idiomas, entre ellos el español.",
+    "propio": {
+      "texto": "Tablas de referencia de ciencias, con 118 elementos, propiedades periódicas y átomo animado.",
+      "url": "tablas-ciencias.html",
+      "texto_en": "Science reference tables, with 118 elements, periodic properties and an animated atom.",
+      "url_en": "science-tables.html"
+    },
+    "nota_en": "Free periodic table with all 118 elements, 3D atomic models, electron configurations, oxidation states, isotopes and an ion reference, plus tools such as an equation balancer, molar mass calculator, solubility table and worksheet generator. Available in more than 40 languages, including Spanish."
+  }
+]
