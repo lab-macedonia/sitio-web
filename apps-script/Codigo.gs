@@ -22,6 +22,12 @@ function ahora_(){ return Utilities.formatDate(new Date(), 'America/Santiago', '
 function esc_(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function limpiar_(s, max){ return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max || 2000).trim(); }
 function celda_(s){ s = String(s); return /^[=+\-@]/.test(s) ? "'" + s : s; } // evita que la planilla interprete fórmulas
+/* la planilla convierte «2027-03-23» en una fecha real: se normaliza a AAAA-MM-DD tanto si es texto como si es fecha */
+function fechaISO_(x){
+  if (x instanceof Date) return Utilities.formatDate(x, SpreadsheetApp.getActive().getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+  var t = String(x).replace(/^'/, '').trim(), m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[1] + '-' + m[2] + '-' + m[3] : t;
+}
 function fdate_(iso){ var p = String(iso).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : iso; }
 function sumarDias_(iso, n){ return new Date(Date.parse(iso + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
 function correoValido_(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
@@ -119,6 +125,7 @@ function registrar_(tipo, d, meta, campos, correo){
     var fila = [ahora_(), 'Pendiente', '', '', '', limpiar_(meta.colegio, 200), limpiar_(meta.nest, 20), limpiar_(meta.prof, 200), correo,
       limpiar_(meta.actividad, 300), limpiar_(meta.fecha, 10), limpiar_(meta.horario, 60), detalle];
     sh.appendRow(fila.map(celda_));
+    sh.getRange(sh.getLastRow(), 11).setNumberFormat('@').setValue(limpiar_(meta.fecha, 10)); // la fecha queda como texto
   } else {
     var sc = hoja_('Charlas', COLS_CHARLAS);
     sc.appendRow([ahora_(), 'Pendiente', limpiar_(meta.colegio, 200), limpiar_(meta.prof, 200), correo, detalle].map(celda_));
@@ -151,7 +158,7 @@ function aprobarFila_(sh, f){
   try {
     var v = sh.getRange(f, 1, 1, COLS_VISITAS.length).getValues()[0];
     if (v[2]) return; // ya tiene código: no se vuelve a generar (para rehacerlo, borra las celdas C, D y E)
-    var colegio = String(v[5]).trim(), prof = String(v[7]).trim(), correo = String(v[8]).trim(), fecha = String(v[10]).replace(/^'/, '').trim();
+    var colegio = String(v[5]).trim(), prof = String(v[7]).trim(), correo = String(v[8]).trim(), fecha = fechaISO_(v[10]);
     var nota = sh.getRange(f, 5);
     if (!colegio || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { nota.setValue('Sin código: falta establecimiento o fecha válida (AAAA-MM-DD)'); return; }
     var c;
