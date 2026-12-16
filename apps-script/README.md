@@ -1,7 +1,7 @@
 # Recepción de formularios y códigos de visita (Google Apps Script)
 
 Recibe las solicitudes del sitio. Todo queda en tu cuenta de Google (UMCE): una planilla con las solicitudes, los avisos por correo y
-los códigos de visita firmados. La ficha de la etapa 2 (nómina de estudiantes, sin RUT) se sigue enviando por correo.
+los códigos de visita firmados. La ficha de la etapa 2 (nómina de estudiantes, sin RUT) también se envía desde la página y queda en la hoja *Fichas*; solo se acepta si el código corresponde a una visita aprobada.
 
 ## Cómo funciona
 
@@ -10,7 +10,7 @@ los códigos de visita firmados. La ficha de la etapa 2 (nómina de estudiantes,
 2. Cuando la Dirección acepta, cambias **Estado** a **Aprobada** en la planilla.
 3. El script genera el **código de visita** (firmado con tu llave privada), lo anota en la fila y envía al profesor/a un correo con el
    enlace que abre y habilita la ficha de la etapa 2. Si ya tiene código, no se genera otro.
-4. El profesor/a completa la ficha en la página y te la manda por correo, como hasta ahora.
+4. El profesor/a completa la ficha en la página y presiona «Enviar ficha»: queda en la hoja *Fichas* y te llega un aviso.
 
 ## Puesta en marcha (una sola vez, ~10 minutos)
 

@@ -20,7 +20,7 @@ Si eres profesor/a y quieres que el laboratorio vaya a tu colegio, usa el formul
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye la nómina de estudiantes (nombres y apellidos) y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio.
+Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye la nómina de estudiantes (nombres y apellidos) y una declaración sobre las autorizaciones de uso de imágenes. La ficha se envía también directamente desde esta página.
 :::
 
 ```{=html}
@@ -150,7 +150,7 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
         </table>
       </div>
       <button type="button" class="vc-btn vc-btn--sec vc-btn--sm" id="addest">+ Agregar estudiante</button>
-      <p class="vc-note">Escribe los nombres y los dos apellidos de cada estudiante, sin RUT. Los datos no se guardan ni se envían desde esta página: la ficha se manda por correo, de forma manual.</p>
+      <p class="vc-note">Escribe los nombres y los dos apellidos de cada estudiante, sin RUT. Los datos solo se envían al laboratorio cuando presionas «Enviar ficha».</p>
     </fieldset>
 
     <fieldset class="vc-card">
@@ -167,11 +167,9 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
         <p class="vc-meta"><strong>Asunto:</strong> <span id="asunto2"></span></p>
         <pre id="body2" tabindex="0"></pre>
         <div class="vc-actions">
-          <button class="vc-btn" id="copy2" type="button">Copiar texto</button>
-          <a class="vc-btn vc-btn--sec" id="mailto2" href="#">Abrir en el correo</a>
-          <button class="vc-btn vc-btn--sec" id="dl2" type="button">Descargar .txt</button>
+          <button class="vc-btn" id="send2" type="button">Enviar ficha</button>
         </div>
-        <p class="vc-note" id="msg2" role="status">Si el botón de correo no funciona, copia el texto y pégalo en un mensaje a lab.macedonia@umce.cl.</p>
+        <p class="vc-note" id="msg2" role="status">Revisa la ficha y presiona «Enviar ficha»: llega directamente al Laboratorio MACEDONIA.</p>
       </div>
     </div>
     </div>

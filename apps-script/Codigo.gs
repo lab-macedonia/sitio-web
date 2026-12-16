@@ -14,6 +14,7 @@ var ESTADOS = ['Pendiente', 'Aprobada', 'Rechazada'];
 
 var COLS_VISITAS = ['Recibida', 'Estado', 'Código de visita', 'Enlace con el código', 'Código enviado',
   'Establecimiento', 'N.º de estudiantes', 'Profesor/a', 'Correo', 'Actividad', 'Fecha de la actividad (AAAA-MM-DD)', 'Horario', 'Detalle completo'];
+var COLS_FICHAS = ['Recibida', 'Código de visita', 'Establecimiento', 'Fecha de la visita (AAAA-MM-DD)', 'N.º de estudiantes', 'Nómina de estudiantes', 'Autorización de imágenes', 'Profesor/a', 'Correo', 'Detalle completo'];
 var COLS_CHARLAS = ['Recibida', 'Estado', 'Establecimiento', 'Profesor/a', 'Correo', 'Detalle completo'];
 
 /* ---------- utilidades ---------- */
@@ -45,7 +46,7 @@ function hoja_(nombre, cols){
     sh = ss.insertSheet(nombre);
     sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#062a4d').setFontColor('#ffffff');
     sh.setFrozenRows(1);
-    sh.getRange(2, 2, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build());
+    if (cols[1] === 'Estado') sh.getRange(2, 2, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build());
     var anchos = {'Recibida': 130, 'Estado': 100, 'Código de visita': 160, 'Enlace con el código': 160, 'Código enviado': 140, 'Detalle completo': 420};
     cols.forEach(function(c, i){ sh.setColumnWidth(i + 1, anchos[c] || 170); });
   }
@@ -99,12 +100,18 @@ function doPost(e){
     var d = JSON.parse(e.postData.contents);
     if (d.web) return json_({ok: true}); // campo trampa para robots
     var tipo = d.formulario;
-    if (tipo !== 'visitas' && tipo !== 'charlas') return json_({ok: false, mensaje: 'Formulario desconocido'});
-    var campos = (Array.isArray(d.campos) ? d.campos : []).slice(0, 40).map(function(c){ return [limpiar_(c[0], 120), limpiar_(c[1], 3000)]; });
+    if (tipo !== 'visitas' && tipo !== 'charlas' && tipo !== 'ficha') return json_({ok: false, mensaje: 'Formulario desconocido'});
+    var campos = (Array.isArray(d.campos) ? d.campos : []).slice(0, 40).map(function(c){ return [limpiar_(c[0], 120), limpiar_(c[1], tipo === 'ficha' ? 8000 : 3000)]; });
     var meta = d.meta || {};
-    var correo = limpiar_(meta.correo, 200);
-    if (!campos.length || !limpiar_(meta.colegio, 200)) return json_({ok: false, mensaje: 'Datos incompletos'});
-    if (correo && !correoValido_(correo)) return json_({ok: false, mensaje: 'Correo no válido'});
+    var correo = limpiar_(meta.correo, 200), visita = null;
+    if (!campos.length) return json_({ok: false, mensaje: 'Datos incompletos'});
+    if (tipo === 'ficha') {
+      // la ficha solo se acepta si el código corresponde a una visita aprobada en la planilla
+      visita = buscarVisita_(limpiar_(meta.codigo, 10));
+      if (!visita) return json_({ok: false, mensaje: 'Código de visita no reconocido'});
+      correo = String(visita[8]).trim();
+    } else if (!limpiar_(meta.colegio, 200)) return json_({ok: false, mensaje: 'Datos incompletos'});
+    if (correo && !correoValido_(correo)) correo = '';
 
     var cache = CacheService.getScriptCache(), clave = 'n' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH');
     var n = +(cache.get(clave) || 0) + 1;
@@ -112,7 +119,7 @@ function doPost(e){
     cache.put(clave, String(n), 3700);
 
     var lock = LockService.getScriptLock(); lock.waitLock(20000);
-    try { registrar_(tipo, d, meta, campos, correo); } finally { lock.releaseLock(); }
+    try { registrar_(tipo, d, meta, campos, correo, visita); } finally { lock.releaseLock(); }
     avisarLab_(tipo, limpiar_(d.asunto, 200) || 'Solicitud desde el sitio', campos, correo);
     return json_({ok: true});
   } catch (err) {
@@ -121,9 +128,25 @@ function doPost(e){
   }
 }
 
-function registrar_(tipo, d, meta, campos, correo){
+/* fila de la hoja «Visitas» con ese código (6 letras/números) si está aprobada; null si no */
+function buscarVisita_(id){
+  if (!/^[A-Z2-9]{6}$/.test(id)) return null;
+  var sh = SpreadsheetApp.getActive().getSheetByName('Visitas');
+  if (!sh) return null;
+  for (var f = 2; f <= sh.getLastRow(); f++) {
+    var v = sh.getRange(f, 1, 1, COLS_VISITAS.length).getValues()[0];
+    if (String(v[2]).trim() === 'VIS-' + id && v[1] === 'Aprobada') return v;
+  }
+  return null;
+}
+
+function registrar_(tipo, d, meta, campos, correo, visita){
   var detalle = campos.map(function(c){ return c[0] + ': ' + (c[1] || '—'); }).join('\n');
-  if (tipo === 'visitas') {
+  if (tipo === 'ficha') {
+    var nom = campos.filter(function(c){ return c[0] === 'Nómina de estudiantes'; })[0];
+    hoja_('Fichas', COLS_FICHAS).appendRow([ahora_(), 'VIS-' + limpiar_(meta.codigo, 10), String(visita[5]).trim(), fechaISO_(visita[10]), limpiar_(meta.n, 5),
+      nom ? nom[1] : '', 'Sí', String(visita[7]).trim(), correo, detalle].map(celda_));
+  } else if (tipo === 'visitas') {
     var sh = hoja_('Visitas', COLS_VISITAS);
     var fila = [ahora_(), 'Pendiente', '', '', '', limpiar_(meta.colegio, 200), limpiar_(meta.nest, 20), limpiar_(meta.prof, 200), correo,
       limpiar_(meta.actividad, 300), limpiar_(meta.fecha, 10), limpiar_(meta.horario, 60), detalle];
@@ -137,7 +160,9 @@ function registrar_(tipo, d, meta, campos, correo){
 
 function avisarLab_(tipo, asunto, campos, correo){
   var filas = campos.map(function(c){ return '<tr><td style="padding:4px 10px;border:1px solid #ccd;background:#f5f7fa"><b>' + esc_(c[0]) + '</b></td><td style="padding:4px 10px;border:1px solid #ccd">' + esc_(c[1] || '—').replace(/\n/g, '<br>') + '</td></tr>'; }).join('');
-  var nota = tipo === 'visitas'
+  var nota = tipo === 'ficha'
+    ? '<p>Ficha recibida. Queda en la hoja «Fichas» de la planilla.<br><a href="' + SpreadsheetApp.getActive().getUrl() + '">Abrir la planilla</a></p>'
+    : tipo === 'visitas'
     ? '<p>Para aprobarla, cambia «Estado» a <b>Aprobada</b> en la hoja «Visitas»: el código de visita se genera y se envía solo.<br><a href="' + SpreadsheetApp.getActive().getUrl() + '">Abrir la planilla</a></p>'
     : '<p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Abrir la planilla</a></p>';
   var texto = campos.map(function(c){ return c[0] + ': ' + (c[1] || '—'); }).join('\n');
@@ -184,7 +209,7 @@ function enviarCodigo_(prof, correo, colegio, c, enlace){
     'Para continuar, complete la ficha de identificación de visitas (nómina de estudiantes y declaración sobre autorizaciones de uso de imágenes). Este enlace ya incluye su código de visita:\n' + enlace + '\n\n' +
     'Si el enlace no abre la ficha, ingrese a ' + pagina + ', elija la pestaña «2. Ficha de identificación» y pegue este código:\n' + c.codigo + '\n\n' +
     'Código de visita: VIS-' + c.datos.i + ' (válido hasta el ' + vence + ').\n' +
-    'La ficha se genera en la página: envíela por correo a ' + DESTINO_LAB + '.\n\n' +
+    'Al terminar, presione «Enviar ficha»: llegará directamente al laboratorio.\n\n' +
     'Saludos cordiales,\nLaboratorio MACEDONIA · UMCE';
   var html = esc_(cuerpo).replace(/\n/g, '<br>').replace(esc_(enlace), '<a href="' + esc_(enlace) + '">Abrir la ficha de identificación</a>');
   MailApp.sendEmail({to: correo, replyTo: DESTINO_LAB, subject: 'Visita aprobada · código de visita VIS-' + c.datos.i, body: cuerpo, htmlBody: html, name: 'Laboratorio MACEDONIA · UMCE'});
@@ -195,7 +220,7 @@ function instalarActivador(){
   var ss = SpreadsheetApp.getActive();
   ScriptApp.getProjectTriggers().forEach(function(t){ if (t.getHandlerFunction() === 'alEditar') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('alEditar').forSpreadsheet(ss).onEdit().create();
-  hoja_('Visitas', COLS_VISITAS); hoja_('Charlas', COLS_CHARLAS);
+  hoja_('Visitas', COLS_VISITAS); hoja_('Charlas', COLS_CHARLAS); hoja_('Fichas', COLS_FICHAS);
   var hoja1 = ss.getSheetByName('Hoja 1') || ss.getSheetByName('Sheet1');
   if (hoja1 && hoja1.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(hoja1);
 }
