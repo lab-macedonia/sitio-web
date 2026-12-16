@@ -7,23 +7,16 @@ function $(id){return document.getElementById(id)}
 function v(id){return ($(id).value||'').trim()}
 function fdate(s){if(!s)return '';var p=s.split('-');return p[2]+'-'+p[1]+'-'+p[0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* envío por FormSubmit (https://formsubmit.co): el correo sale del servicio, no del navegador */
-function enviar(btn,msg,destino,asunto,campos,cc,replyto){
-  /* un campo por dato: FormSubmit los muestra como tabla ordenada en el correo */
-  var data={_subject:asunto,_captcha:'false',_template:'table'};
-  campos.forEach(function(c){data[c[0]]=c[1]||'—'});
-  if(cc)data._cc=cc;
-  if(replyto)data.email=replyto;
+/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio; FormSubmit como respaldo) */
+function enviar(btn,msg,destino,asunto,campos,cc,replyto,meta){
   btn.disabled=true;msg.className='vc-note';msg.textContent='Enviando…';
-  fetch('https://formsubmit.co/ajax/'+destino,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-    .then(function(r){return r.json()})
-    .then(function(d){
-      if(d.success!==true&&d.success!=='true')throw new Error(d.message||'error');
+  window.EnvioLab.enviar({formulario:'charlas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,destino:destino,web:($('web')||{}).value})
+    .then(function(){
       msg.className='vc-note vc-note--ok';msg.textContent='Solicitud enviada. Recibirás respuesta en el correo que indicaste.';
     })
-    .catch(function(){
+    .catch(function(err){
       btn.disabled=false;msg.className='vc-note vc-note--warn';
-      msg.textContent='No se pudo enviar. Usa «Abrir en el correo» o copia el texto y envíalo a '+destino+'.';
+      msg.textContent='No se pudo enviar'+(err&&err.message&&err.message!=='error'&&err.name==='Error'?' ('+err.message+')':'')+'. Usa «Abrir en el correo» o copia el texto y envíalo a '+destino+'.';
     });
 }
 function tipo(){return $('t_charla').checked?'charla':($('t_exp').checked?'exp':'')}
@@ -125,7 +118,7 @@ $('gen').addEventListener('click',function(){
   $('asunto').textContent=asunto;$('body').textContent=cuerpo;$('out').hidden=false;
   $('mailto').href='mailto:'+DESTINO+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
   var msg=$('msg');
-  $('send').disabled=false;$('send').onclick=function(){enviar($('send'),msg,DESTINO,asunto,campos,'',v('mail'))};
+  $('send').disabled=false;$('send').onclick=function(){enviar($('send'),msg,DESTINO,asunto,campos,'',v('mail'),{colegio:v('cole'),prof:v('prof'),correo:v('mail')})};
   $('copy').onclick=function(){
     var ok=function(){msg.className='vc-note vc-note--ok';msg.textContent='Texto copiado. Pégalo en un correo a '+DESTINO+'.'};
     var fail=function(){selectText($('body'));msg.className='vc-note vc-note--warn';msg.textContent='No se pudo copiar automáticamente: el texto quedó seleccionado, cópialo manualmente.'};

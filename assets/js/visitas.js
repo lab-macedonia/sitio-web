@@ -150,18 +150,11 @@ $('prefill').addEventListener('click',function(){
   $('f_act').value=actividad();$('f_n').value=v('nest');$('f_prof').value=v('prof');$('f_mail').value=v('mail');
 });
 
-/* envío por FormSubmit (https://formsubmit.co): el correo sale del servicio, no del navegador */
-function enviar(btn,msg,destino,asunto,campos,cc,replyto,okMsg){
-  /* un campo por dato: FormSubmit los muestra como tabla ordenada en el correo */
-  var data={_subject:asunto,_captcha:'false',_template:'table'};
-  campos.forEach(function(c){data[c[0]]=c[1]||'—'});
-  if(cc)data._cc=cc;
-  if(replyto)data.email=replyto;
+/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio; FormSubmit como respaldo) */
+function enviar(btn,msg,destino,asunto,campos,cc,replyto,okMsg,meta){
   btn.disabled=true;msg.className='vc-note';msg.textContent='Enviando…';
-  fetch('https://formsubmit.co/ajax/'+destino,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-    .then(function(r){return r.json()})
-    .then(function(d){
-      if(d.success!==true&&d.success!=='true')throw new Error(d.message||'error');
+  window.EnvioLab.enviar({formulario:'visitas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,destino:destino,web:($('web')||{}).value})
+    .then(function(){
       msg.className='vc-note vc-note--ok';msg.textContent=okMsg||'Solicitud enviada. Recibirás respuesta en el correo que indicaste.';
     })
     .catch(function(err){
@@ -175,11 +168,11 @@ function selectText(el){var r=document.createRange();r.selectNodeContents(el);va
 function showErrs(id,list){
   $(id).innerHTML=list.length?'<div class="vc-note vc-note--warn"><strong>Falta completar:</strong><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'';
 }
-function setupOut(k,asunto,cuerpo,cc,replyto,campos){
+function setupOut(k,asunto,cuerpo,cc,replyto,campos,meta){
   $('asunto'+k).textContent=asunto;$('body'+k).textContent=cuerpo;$('out'+k).hidden=false;
   $('mailto'+k).href='mailto:'+MAIL_DEPTO+'?subject='+encodeURIComponent(asunto)+(cc?'&cc='+encodeURIComponent(cc).replace(/%2C/g,','):'')+'&body='+encodeURIComponent(cuerpo);
   var msg=$('msg'+k);
-  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,'',replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con los RUT.')}}
+  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,'',replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con los RUT.',meta)}}
   $('copy'+k).onclick=function(){
     var ok=function(){msg.className='vc-note vc-note--ok';msg.textContent='Texto copiado. Pégalo en un correo a '+MAIL_DEPTO+'.'};
     var fail=function(){selectText($('body'+k));msg.className='vc-note vc-note--warn';msg.textContent='No se pudo copiar automáticamente: el texto quedó seleccionado, cópialo manualmente.'};
@@ -254,7 +247,7 @@ $('gen1').addEventListener('click',function(){
     ['Estacionamiento',$('c_est').checked?'Sí'+[v('transp'),v('hllega')?'llegada '+v('hllega')+' h':'',v('hsale')?'salida '+v('hsale')+' h':''].filter(Boolean).map(function(x,i){return (i?', ':' – ')+x}).join(''):'No'],
     ['Otros requerimientos',$('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No']
   ];
-  setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),cc,v('mail'),campos);
+  setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),cc,v('mail'),campos,{colegio:v('cole'),nest:v('nest'),prof:v('prof'),correo:v('mail'),actividad:actividadFull(),fecha:v('fact'),horario:hrs(v('hini'),v('hfin'))});
 });
 
 /* generar ficha de identificación */
