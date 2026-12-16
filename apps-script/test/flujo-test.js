@@ -68,6 +68,18 @@ let fallos = 0; const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m)
   ok(v.datos.p === 'Ana Pérez' && v.datos.m === 'ana@liceo.cl' && v.datos.a === 'Ácido-base' && v.datos.h === '10:00 a 12:00 h', 'el código lleva profesor/a, correo, actividad y horario');
   ctx.alEditar({range: hojas.Visitas.getRange(2, 2)});
   ok(correos.length === 2, 'no reenvía si ya tiene código');
+  const id = fila[2].replace('VIS-', '');
+  const campos = [['Solicitud', 'Ficha'], ['Nómina de estudiantes', '1. Juan Pablo Soto Pérez\n2. Ana Díaz Rojas'], ['Autorización de imágenes', 'sí']];
+  const fx = ctx.doPost({postData: {contents: JSON.stringify({formulario: 'ficha', asunto: 'Ficha – Liceo A', campos, meta: {codigo: id, n: '2'}})}});
+  ok(JSON.parse(fx.t).ok === true && hojas.Fichas && hojas.Fichas.f.length === 2, 'la ficha con código de visita aprobada se registra en «Fichas»');
+  const ff = hojas.Fichas.f[1];
+  ok(ff[1] === fila[2] && ff[2] === 'Liceo A' && ff[4] === '2' && ff[5].includes('Soto Pérez') && ff[8] === 'ana@liceo.cl', 'la fila toma colegio, profesor/a y correo desde la planilla');
+  ok(correos[correos.length - 1].to === 'lab.macedonia@umce.cl' && correos[correos.length - 1].replyTo === 'ana@liceo.cl', 'aviso al laboratorio por la ficha');
+  const malo = JSON.parse(ctx.doPost({postData: {contents: JSON.stringify({formulario: 'ficha', campos, meta: {codigo: 'ZZZZZZ'}})}}).t);
+  ok(malo.ok === false && /no reconocido/.test(malo.mensaje) && hojas.Fichas.f.length === 2, 'rechaza una ficha con código inexistente');
+  hojas.Visitas.f[1][1] = 'Rechazada';
+  ok(JSON.parse(ctx.doPost({postData: {contents: JSON.stringify({formulario: 'ficha', campos, meta: {codigo: id}})}}).t).ok === false, 'rechaza una ficha si la visita no está aprobada');
+  hojas.Visitas.f[1][1] = 'Aprobada';
   console.log('\nCorreo al profesor/a:\n' + correos[1].subject + '\n' + correos[1].body);
   process.exit(fallos ? 1 : 0);
 })();

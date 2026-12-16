@@ -19,7 +19,7 @@ function enviarConAviso(p,ui){
   var bloqueo=[ui.boton].concat(ui.bloquear||[]).filter(Boolean),m=ui.mensaje;
   bloqueo.forEach(function(b){b.disabled=true});
   m.className='vc-note vc-note--wait';m.setAttribute('aria-busy','true');
-  m.textContent='Enviando la solicitud… espera unos segundos y no cierres ni recargues la página.';
+  m.textContent='Enviando… espera unos segundos y no cierres ni recargues la página.';
   return enviar(p).then(function(){
     (ui.bloquear||[]).forEach(function(b){b.disabled=false}); /* el botón de enviar queda desactivado: evita duplicar la solicitud */
     m.className='vc-note vc-note--ok';m.textContent=ui.ok;
