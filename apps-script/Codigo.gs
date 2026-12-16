@@ -181,7 +181,7 @@ function enviarCodigo_(prof, correo, colegio, c, enlace){
   var saludo = prof ? 'Estimado/a ' + prof + ':' : 'Estimado/a profesor/a:';
   var cuerpo = saludo + '\n\n' +
     'Su solicitud de visita de «' + colegio + '» al Departamento de Química de la UMCE, para el ' + fecha + ', fue aprobada.\n\n' +
-    'Para continuar, complete la ficha de identificación de visitas (nómina de estudiantes con RUT y declaración sobre autorizaciones de uso de imágenes). Este enlace ya incluye su código de visita:\n' + enlace + '\n\n' +
+    'Para continuar, complete la ficha de identificación de visitas (nómina de estudiantes y declaración sobre autorizaciones de uso de imágenes). Este enlace ya incluye su código de visita:\n' + enlace + '\n\n' +
     'Si el enlace no abre la ficha, ingrese a ' + pagina + ', elija la pestaña «2. Ficha de identificación» y pegue este código:\n' + c.codigo + '\n\n' +
     'Código de visita: VIS-' + c.datos.i + ' (válido hasta el ' + vence + ').\n' +
     'La ficha se genera en la página: envíela por correo a ' + DESTINO_LAB + '.\n\n' +

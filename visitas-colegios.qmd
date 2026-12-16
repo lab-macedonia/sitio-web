@@ -14,13 +14,13 @@ Si eres profesor/a y quieres que el laboratorio vaya a tu colegio, usa el formul
 
 - La solicitud debe hacerse **por escrito**, con al menos **3 semanas (15 días hábiles)** de antelación. Las solicitudes sin esa antelación no pueden realizarse.
 - El Departamento responde por escrito en un máximo de **5 días hábiles** desde que recibe la solicitud.
-- La solicitud será **procesada por el laboratorio y la Dirección del Departamento**. Solo si la respuesta es positiva se te envía un **código de visita**, que habilita la **ficha de identificación de visitas** (pestaña 2), con el envío de los RUT.
+- La solicitud será **procesada por el laboratorio y la Dirección del Departamento**. Solo si la respuesta es positiva se te envía un **código de visita**, que habilita la **ficha de identificación de visitas** (pestaña 2), donde se anotan los nombres de los estudiantes.
 :::
 
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye los RUT de los estudiantes y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio.
+Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye la nómina de estudiantes (nombres y apellidos) y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio.
 :::
 
 ```{=html}
@@ -135,7 +135,7 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
     </div>
 
     <div id="vc-ficha" hidden>
-    <p class="vc-note vc-note--warn">Completa esta ficha <strong>solo cuando recibas una respuesta positiva</strong> a tu solicitud: los RUT se envían únicamente después de esa confirmación.</p>
+    <p class="vc-note vc-note--warn">Completa esta ficha <strong>solo cuando recibas una respuesta positiva</strong> a tu solicitud: la nómina de estudiantes se envía únicamente después de esa confirmación.</p>
     <fieldset class="vc-card">
       <legend>Ficha de identificación de visitas</legend>
       <p class="vc-note">Estos datos de la visita ya vienen en tu código de visita, no es necesario escribirlos otra vez:</p>
@@ -144,13 +144,13 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
       <h2 class="vc-h3">Nómina de estudiantes</h2>
       <div class="vc-scroll">
         <table id="tn">
-          <caption class="visually-hidden">Nómina de estudiantes con nombre y RUT</caption>
-          <thead><tr><th scope="col" class="vc-num">N.º</th><th scope="col">Nombre estudiante</th><th scope="col">RUT</th><th scope="col"><span class="visually-hidden">Quitar</span></th></tr></thead>
+          <caption class="visually-hidden">Nómina de estudiantes con nombres y apellidos</caption>
+          <thead><tr><th scope="col" class="vc-num">N.º</th><th scope="col">Nombres</th><th scope="col">Apellidos</th><th scope="col"><span class="visually-hidden">Quitar</span></th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <button type="button" class="vc-btn vc-btn--sec vc-btn--sm" id="addest">+ Agregar estudiante</button>
-      <p class="vc-note">El RUT se valida con su dígito verificador y se formatea automáticamente (12.345.678-5). Los datos no se guardan ni se envían desde esta página: la ficha se manda por correo, de forma manual.</p>
+      <p class="vc-note">Escribe los nombres y los dos apellidos de cada estudiante, sin RUT. Los datos no se guardan ni se envían desde esta página: la ficha se manda por correo, de forma manual.</p>
     </fieldset>
 
     <fieldset class="vc-card">

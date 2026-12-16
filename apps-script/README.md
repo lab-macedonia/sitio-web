@@ -1,7 +1,7 @@
 # Recepción de formularios y códigos de visita (Google Apps Script)
 
 Recibe las solicitudes del sitio. Todo queda en tu cuenta de Google (UMCE): una planilla con las solicitudes, los avisos por correo y
-los códigos de visita firmados. Los RUT **no** pasan por aquí: la ficha de la etapa 2 se sigue enviando por correo.
+los códigos de visita firmados. La ficha de la etapa 2 (nómina de estudiantes, sin RUT) se sigue enviando por correo.
 
 ## Cómo funciona
 

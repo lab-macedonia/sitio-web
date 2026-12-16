@@ -1,5 +1,5 @@
 /* Formulario de visitas de colegios · Departamento de Química UMCE.
-   La solicitud (etapa 1) se envía al script de Google del laboratorio (assets/js/envio.js); la ficha con RUT (etapa 2) NO se envía: solo correo manual.
+   La solicitud (etapa 1) se envía al script de Google del laboratorio (assets/js/envio.js); la ficha con la nómina (etapa 2) NO se envía: solo correo manual.
    La etapa 2 se habilita con un código de visita firmado por el laboratorio (assets/js/visitas-codigo.js). */
 (function(){
 'use strict';
@@ -112,23 +112,11 @@ function checkPlazo(){
 }
 $('fsol').addEventListener('change',checkPlazo);$('fact').addEventListener('change',checkPlazo);
 
-/* RUT */
-function rutLimpio(s){return s.replace(/[^0-9kK]/g,'').toUpperCase()}
-function dv(c){var s=0,m=2;for(var i=c.length-1;i>=0;i--){s+=+c[i]*m;m=m===7?2:m+1}var r=11-(s%11);return r===11?'0':r===10?'K':String(r)}
-function rutValido(s){var r=rutLimpio(s);if(r.length<8||r.length>9)return false;return dv(r.slice(0,-1))===r.slice(-1)}
-function rutFmt(s){var r=rutLimpio(s);if(r.length<2)return r;return r.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'-'+r.slice(-1)}
-
 /* nómina */
 function renum(){Array.prototype.forEach.call(tbl('tn').tBodies[0].rows,function(r,i){r.cells[0].textContent=i+1})}
 function addEst(){
   var tr=document.createElement('tr');
-  tr.innerHTML='<td class="vc-num"></td><td><input aria-label="Nombre estudiante"></td><td><input aria-label="RUT" placeholder="12.345.678-5"></td><td><button type="button" class="vc-btn vc-btn--sec vc-btn--sm" aria-label="Quitar estudiante">×</button></td>';
-  var r=tr.querySelectorAll('input')[1];
-  r.addEventListener('blur',function(){
-    if(r.value)r.value=rutFmt(r.value);
-    var bad=!!r.value&&!rutValido(r.value);
-    r.classList.toggle('vc-invalid',bad);r.setAttribute('aria-invalid',bad);
-  });
+  tr.innerHTML='<td class="vc-num"></td><td><input aria-label="Nombres del estudiante" autocomplete="off"></td><td><input aria-label="Apellidos del estudiante" autocomplete="off"></td><td><button type="button" class="vc-btn vc-btn--sec vc-btn--sm" aria-label="Quitar estudiante">×</button></td>';
   tr.querySelector('button').addEventListener('click',function(){tr.remove();renum()});
   tbl('tn').tBodies[0].appendChild(tr);renum();
 }
@@ -150,7 +138,7 @@ function setupOut(k,asunto,cuerpo,replyto,campos,meta){
   $('asunto'+k).textContent=asunto;$('body'+k).textContent=cuerpo;$('out'+k).hidden=false;
   if($('mailto'+k))$('mailto'+k).href='mailto:'+MAIL_DEPTO+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
   var msg=$('msg'+k);
-  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con los RUT.',meta)}}
+  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con la nómina de estudiantes.',meta)}}
   if($('copy'+k))$('copy'+k).onclick=function(){
     var ok=function(){msg.className='vc-note vc-note--ok';msg.textContent='Texto copiado. Pégalo en un correo a '+MAIL_DEPTO+'.'};
     var fail=function(){selectText($('body'+k));msg.className='vc-note vc-note--warn';msg.textContent='No se pudo copiar automáticamente: el texto quedó seleccionado, cópialo manualmente.'};
@@ -225,9 +213,8 @@ $('gen2').addEventListener('click',function(){
     .filter(function(r){return r[0]||r[1]});
   if(!filas.length)e.push('Al menos un estudiante');
   filas.forEach(function(r,i){
-    if(!r[0])e.push('Nombre del estudiante '+(i+1));
-    else if(!r[1])e.push('RUT de '+r[0]);
-    else if(!rutValido(r[1]))e.push('El RUT de '+r[0]+' no es válido');
+    if(!r[0])e.push('Nombres del estudiante '+(i+1));
+    else if(!r[1])e.push('Apellidos de '+r[0]);
   });
   if(!$('f_img').checked)e.push('Declaración sobre las autorizaciones de uso de imágenes');
   showErrs('errs2',e);
@@ -241,7 +228,7 @@ $('gen2').addEventListener('click',function(){
   if(visita.m)L.push('Correo profesor/a: '+visita.m);
   L.push('Académico/a encargado/a (UMCE): '+ACAD);
   L.push('Código de visita: VIS-'+visita.i,'');
-  L.push('N.º | Nombre estudiante | RUT');
+  L.push('N.º | Nombres | Apellidos');
   filas.forEach(function(r,i){L.push((i+1)+' | '+r[0]+' | '+r[1])});
   L.push('','AUTORIZACIÓN DE USO DE IMÁGENES');
   L.push('El establecimiento declara contar con las autorizaciones firmadas por los apoderados de los estudiantes para el uso de fotografías y videos de esta actividad en las redes sociales, el sitio web y el podcast del Laboratorio MACEDONIA (fines educativos y de difusión, sin fines comerciales y sin publicar nombres), las conserva y las pondrá a disposición del laboratorio si se solicitan, e informará qué estudiantes no cuentan con autorización para excluirlos de los registros.');
