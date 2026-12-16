@@ -1,5 +1,5 @@
 /* Solicitud de charlas y actividades experimentales en colegios · Laboratorio MACEDONIA.
-   Se envía por FormSubmit al correo del laboratorio (DESTINO). */
+   Se envía al script de Google del laboratorio (assets/js/envio.js), que avisa al correo DESTINO. */
 (function(){
 'use strict';
 var DESTINO='lab.macedonia@umce.cl';
@@ -7,7 +7,7 @@ function $(id){return document.getElementById(id)}
 function v(id){return ($(id).value||'').trim()}
 function fdate(s){if(!s)return '';var p=s.split('-');return p[2]+'-'+p[1]+'-'+p[0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio; FormSubmit como respaldo) */
+/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio) */
 function enviar(btn,msg,destino,asunto,campos,cc,replyto,meta){
   btn.disabled=true;msg.className='vc-note';msg.textContent='Enviando…';
   window.EnvioLab.enviar({formulario:'charlas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,destino:destino,web:($('web')||{}).value})

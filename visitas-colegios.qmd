@@ -20,7 +20,7 @@ Si eres profesor/a y quieres que el laboratorio vaya a tu colegio, usa el formul
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. El envío se hace a través del servicio externo FormSubmit. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye los RUT de los estudiantes y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio. Si prefieres, la solicitud también puedes abrirla en tu programa de correo, copiarla o descargarla.
+Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye los RUT de los estudiantes y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio. Si prefieres, la solicitud también puedes abrirla en tu programa de correo, copiarla o descargarla.
 :::
 
 ```{=html}
@@ -84,34 +84,16 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
     <fieldset class="vc-card">
       <legend>III. Espacios y recursos que solicita</legend>
       <label class="vc-chk"><input type="checkbox" id="c_lab"><span>Laboratorio</span></label>
-      <div class="vc-sub" id="s_lab" hidden>
-        <label for="lab_txt">Laboratorio que desea utilizar y horario <span class="vc-opt">(opcional)</span></label>
-        <textarea id="lab_txt"></textarea>
-      </div>
 
       <label class="vc-chk"><input type="checkbox" id="c_sala"><span>Sala de clases</span></label>
-      <div class="vc-sub" id="s_sala" hidden>
-        <label for="sala_txt">Sala que desea utilizar y horario <span class="vc-opt">(opcional)</span></label>
-        <textarea id="sala_txt"></textarea>
-      </div>
-
-      <label class="vc-chk"><input type="checkbox" id="c_reac"><span>Reactivos y materiales</span></label>
-      <div class="vc-sub" id="s_reac" hidden>
-        <div class="vc-scroll">
-          <table id="treac">
-            <caption class="visually-hidden">Detalle de reactivos, soluciones, materiales y otros</caption>
-            <thead><tr><th scope="col">Reactivos</th><th scope="col">Soluciones</th><th scope="col">Materiales</th><th scope="col">Otros</th><th scope="col"><span class="visually-hidden">Quitar</span></th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <button type="button" class="vc-btn vc-btn--sec vc-btn--sm" id="addreac">+ Agregar fila</button>
-      </div>
 
       <label class="vc-chk"><input type="checkbox" id="c_est"><span>Estacionamiento</span></label>
       <div class="vc-sub" id="s_est" hidden>
         <p class="vc-note">Se avisa a portería con anticipación (por ejemplo, si los estudiantes llegan en bus).</p>
         <label for="transp">Tipo de transporte <span class="vc-opt">(opcional)</span></label>
         <input type="text" id="transp" placeholder="Ej.: bus, minibús, vehículos particulares">
+        <label for="patente">Patente del bus o de los vehículos <span class="vc-opt">(opcional; si son varios, sepáralas con comas)</span></label>
+        <input type="text" id="patente" placeholder="Ej.: ABCD-12" autocomplete="off" autocapitalize="characters">
         <div class="vc-row">
           <div><label for="hllega">Hora aproximada de llegada <span class="vc-opt">(opcional, 24 h)</span></label><input type="text" class="vc-time" id="hllega" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
           <div><label for="hsale">Hora aproximada de salida <span class="vc-opt">(opcional, 24 h)</span></label><input type="text" class="vc-time" id="hsale" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>

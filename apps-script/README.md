@@ -1,6 +1,6 @@
 # Recepción de formularios y códigos de visita (Google Apps Script)
 
-Reemplaza a FormSubmit. Todo queda en tu cuenta de Google (UMCE): una planilla con las solicitudes, los avisos por correo y
+Recibe las solicitudes del sitio. Todo queda en tu cuenta de Google (UMCE): una planilla con las solicitudes, los avisos por correo y
 los códigos de visita firmados. Los RUT **no** pasan por aquí: la ficha de la etapa 2 se sigue enviando por correo.
 
 ## Cómo funciona
@@ -27,7 +27,7 @@ los códigos de visita firmados. Los RUT **no** pasan por aquí: la ficha de la 
 4. Ejecuta `instalarActivador` (acepta los permisos: planillas y envío de correo). Crea las hojas *Visitas* y *Charlas* y el activador
    que reacciona al marcar «Aprobada».
 5. **Implementar → Nueva implementación → Aplicación web**: ejecutar como **tú**, acceso **cualquier persona**. Copia la URL que termina en `/exec`.
-6. En el repositorio, pega esa URL en `URL_SCRIPT` de `assets/js/envio.js` y publica. Mientras esté vacía, el sitio usa FormSubmit.
+6. En el repositorio, pega esa URL en `URL_SCRIPT` de `assets/js/envio.js` y publica. Sin esa URL el formulario no puede enviar (queda «Abrir en el correo», «Copiar texto» y «Descargar .txt»).
 7. Prueba: envía una solicitud de ejemplo desde la página, marca «Aprobada» (usa tu propio correo como profesor/a) y abre el enlace del correo.
 
 Si cambias el código del script, hay que crear una **nueva versión** de la implementación (Implementar → Administrar implementaciones → ✎ → Nueva versión); la URL no cambia.

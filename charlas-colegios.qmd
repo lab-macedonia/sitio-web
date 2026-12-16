@@ -10,7 +10,7 @@ El Laboratorio MACEDONIA puede ir a tu establecimiento para realizar una **charl
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde esta página, a través del servicio externo FormSubmit, y te responderemos al correo que indiques. Si prefieres, también puedes abrirla en tu programa de correo, copiarla o descargarla. Si tu colegio quiere venir a las dependencias de la UMCE, revisa en cambio la página de [visitas de colegios](visitas-colegios.qmd).
+Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde esta página y te responderemos al correo que indiques. Si prefieres, también puedes abrirla en tu programa de correo, copiarla o descargarla. Si tu colegio quiere venir a las dependencias de la UMCE, revisa en cambio la página de [visitas de colegios](visitas-colegios.qmd).
 :::
 
 ```{=html}
