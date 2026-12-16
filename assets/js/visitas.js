@@ -1,5 +1,5 @@
 /* Formulario de visitas de colegios · Departamento de Química UMCE.
-   La solicitud (etapa 1) se envía al script de Google del laboratorio (assets/js/envio.js); la ficha con RUT (etapa 2) NO se envía: solo correo manual.
+   La solicitud (etapa 1) se envía al script de Google del laboratorio (assets/js/envio.js); la ficha con la nómina (etapa 2) NO se envía: solo correo manual.
    La etapa 2 se habilita con un código de visita firmado por el laboratorio (assets/js/visitas-codigo.js). */
 (function(){
 'use strict';
@@ -69,8 +69,9 @@ function validarCodigo(){
     if(!ok){ok=document.createElement('p');ok.id='cod_ok';ok.setAttribute('role','status');$('vc-ficha').insertBefore(ok,$('vc-ficha').firstChild)}
     ok.className='vc-note vc-note--ok';
     ok.textContent='Código VIS-'+visita.i+' válido para «'+visita.c+'» (visita del '+fdate(visita.f)+'). Vigente hasta el '+fdate(visita.e)+'.';
-    if(!v('f_cole'))$('f_cole').value=visita.c;
-    if(!v('f_fecha'))$('f_fecha').value=visita.f;
+    var li=[['Establecimiento',visita.c],['Fecha y horario',fdate(visita.f)+(visita.h?', '+visita.h:'')],['Actividad',visita.a],['Profesor/a',visita.p],['Correo del profesor/a',visita.m],['Académico/a encargado/a (UMCE)',ACAD]]
+      .filter(function(x){return x[1]}).map(function(x){return '<li><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</li>'});
+    $('f_resumen').innerHTML=li.join('');
   },function(){codMsg('vc-note--warn',esc(MOTIVOS.firma))}).catch(function(){codMsg('vc-note--warn',esc(MOTIVOS.firma))});
 }
 $('valcod').addEventListener('click',validarCodigo);
@@ -111,46 +112,21 @@ function checkPlazo(){
 }
 $('fsol').addEventListener('change',checkPlazo);$('fact').addEventListener('change',checkPlazo);
 
-/* RUT */
-function rutLimpio(s){return s.replace(/[^0-9kK]/g,'').toUpperCase()}
-function dv(c){var s=0,m=2;for(var i=c.length-1;i>=0;i--){s+=+c[i]*m;m=m===7?2:m+1}var r=11-(s%11);return r===11?'0':r===10?'K':String(r)}
-function rutValido(s){var r=rutLimpio(s);if(r.length<8||r.length>9)return false;return dv(r.slice(0,-1))===r.slice(-1)}
-function rutFmt(s){var r=rutLimpio(s);if(r.length<2)return r;return r.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'-'+r.slice(-1)}
-
 /* nómina */
 function renum(){Array.prototype.forEach.call(tbl('tn').tBodies[0].rows,function(r,i){r.cells[0].textContent=i+1})}
 function addEst(){
   var tr=document.createElement('tr');
-  tr.innerHTML='<td class="vc-num"></td><td><input aria-label="Nombre estudiante"></td><td><input aria-label="RUT" placeholder="12.345.678-5"></td><td><button type="button" class="vc-btn vc-btn--sec vc-btn--sm" aria-label="Quitar estudiante">×</button></td>';
-  var r=tr.querySelectorAll('input')[1];
-  r.addEventListener('blur',function(){
-    if(r.value)r.value=rutFmt(r.value);
-    var bad=!!r.value&&!rutValido(r.value);
-    r.classList.toggle('vc-invalid',bad);r.setAttribute('aria-invalid',bad);
-  });
+  tr.innerHTML='<td class="vc-num"></td><td><input aria-label="Nombres del estudiante" autocomplete="off"></td><td><input aria-label="Apellidos del estudiante" autocomplete="off"></td><td><button type="button" class="vc-btn vc-btn--sec vc-btn--sm" aria-label="Quitar estudiante">×</button></td>';
   tr.querySelector('button').addEventListener('click',function(){tr.remove();renum()});
   tbl('tn').tBodies[0].appendChild(tr);renum();
 }
 for(var j=0;j<14;j++)addEst();
 $('addest').addEventListener('click',addEst);
 
-/* ficha: rellenar con los datos de la solicitud */
-$('prefill').addEventListener('click',function(){
-  $('f_cole').value=v('cole');$('f_fecha').value=v('fact');$('f_hini').value=v('hini');$('f_hfin').value=v('hfin');
-  $('f_act').value=actividad();$('f_n').value=v('nest');$('f_prof').value=v('prof');$('f_mail').value=v('mail');
-});
-
 /* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio) */
-function enviar(btn,msg,destino,asunto,campos,cc,replyto,okMsg,meta){
-  btn.disabled=true;msg.className='vc-note';msg.textContent='Enviando…';
-  window.EnvioLab.enviar({formulario:'visitas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,destino:destino,web:($('web')||{}).value})
-    .then(function(){
-      msg.className='vc-note vc-note--ok';msg.textContent=okMsg||'Solicitud enviada. Recibirás respuesta en el correo que indicaste.';
-    })
-    .catch(function(err){
-      btn.disabled=false;msg.className='vc-note vc-note--warn';
-      msg.textContent='No se pudo enviar'+(err&&err.message&&err.message!=='error'&&err.name==='Error'?' ('+err.message+')':'')+'. Usa «Abrir en el correo» o copia el texto y envíalo a '+destino+'.';
-    });
+function enviar(btn,msg,destino,asunto,campos,replyto,okMsg,meta){
+  window.EnvioLab.enviarConAviso({formulario:'visitas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,web:($('web')||{}).value},
+    {boton:btn,bloquear:[$('gen1')],mensaje:msg,ok:okMsg,contacto:destino});
 }
 
 /* salida */
@@ -158,17 +134,17 @@ function selectText(el){var r=document.createRange();r.selectNodeContents(el);va
 function showErrs(id,list){
   $(id).innerHTML=list.length?'<div class="vc-note vc-note--warn"><strong>Falta completar:</strong><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'';
 }
-function setupOut(k,asunto,cuerpo,cc,replyto,campos,meta){
+function setupOut(k,asunto,cuerpo,replyto,campos,meta){
   $('asunto'+k).textContent=asunto;$('body'+k).textContent=cuerpo;$('out'+k).hidden=false;
-  $('mailto'+k).href='mailto:'+MAIL_DEPTO+'?subject='+encodeURIComponent(asunto)+(cc?'&cc='+encodeURIComponent(cc).replace(/%2C/g,','):'')+'&body='+encodeURIComponent(cuerpo);
+  if($('mailto'+k))$('mailto'+k).href='mailto:'+MAIL_DEPTO+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
   var msg=$('msg'+k);
-  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,'',replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con los RUT.',meta)}}
-  $('copy'+k).onclick=function(){
+  if($('send'+k)){$('send'+k).disabled=false;$('send'+k).onclick=function(){enviar($('send'+k),msg,MAIL_LAB,asunto,campos,replyto,'Solicitud enviada. Será procesada por el laboratorio y la Dirección del Departamento. Si la respuesta es positiva, se te avisará y se procederá con el envío de la ficha de identificación con la nómina de estudiantes.',meta)}}
+  if($('copy'+k))$('copy'+k).onclick=function(){
     var ok=function(){msg.className='vc-note vc-note--ok';msg.textContent='Texto copiado. Pégalo en un correo a '+MAIL_DEPTO+'.'};
     var fail=function(){selectText($('body'+k));msg.className='vc-note vc-note--warn';msg.textContent='No se pudo copiar automáticamente: el texto quedó seleccionado, cópialo manualmente.'};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(cuerpo).then(ok,fail);else fail();
   };
-  $('dl'+k).onclick=function(){
+  if($('dl'+k))$('dl'+k).onclick=function(){
     var blob=new Blob(['﻿'+cuerpo],{type:'text/plain;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download=(k==='1'?'solicitud_visita':'ficha_identificacion_visita')+'.txt';
@@ -217,7 +193,6 @@ $('gen1').addEventListener('click',function(){
   }
   L.push('9. Otros: '+($('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No'),'');
   L.push('Quedo atento/a a la confirmación por escrito. Saludos cordiales,',v('prof'));
-  var cc='';
   var campos=[
     ['Solicitud','Visita de colegio al Departamento de Química'],
     ['Fecha de solicitud',fdate(v('fsol'))],['Académico/a encargado/a (UMCE)',ACAD],
@@ -227,41 +202,36 @@ $('gen1').addEventListener('click',function(){
     ['Estacionamiento',$('c_est').checked?'Sí'+[v('transp'),v('patente')?'patente(s) '+v('patente'):'',v('hllega')?'llegada '+v('hllega')+' h':'',v('hsale')?'salida '+v('hsale')+' h':''].filter(Boolean).map(function(x,i){return (i?', ':' – ')+x}).join(''):'No'],
     ['Otros requerimientos',$('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No']
   ];
-  setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),cc,v('mail'),campos,{colegio:v('cole'),nest:v('nest'),prof:v('prof'),correo:v('mail'),actividad:actividadFull(),fecha:v('fact'),horario:hrs(v('hini'),v('hfin'))});
+  setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),v('mail'),campos,{colegio:v('cole'),nest:v('nest'),prof:v('prof'),correo:v('mail'),actividad:actividad(),fecha:v('fact'),horario:hrs(v('hini'),v('hfin'))});
 });
 
-/* generar ficha de identificación */
+/* generar ficha de identificación: establecimiento, fecha, horario, actividad y profesor/a salen del código de visita */
 $('gen2').addEventListener('click',function(){
   var e=[];
   if(!visita){showErrs('errs2',['Código de visita válido (ingrésalo arriba)']);$('out2').hidden=true;return}
-  [['f_cole','Establecimiento'],['f_fecha','Fecha'],['f_hini','Horario'],['f_act','Actividad'],['f_n','N.º de estudiantes'],['f_prof','Profesor/a'],['f_mail','Correo del profesor/a'],['f_acad','Académico/a encargado/a']]
-    .forEach(function(p){if(!v(p[0]))e.push(p[1])});
   var filas=Array.prototype.map.call(tbl('tn').tBodies[0].rows,function(r){return Array.prototype.map.call(r.querySelectorAll('input'),function(i){return i.value.trim()})})
     .filter(function(r){return r[0]||r[1]});
   if(!filas.length)e.push('Al menos un estudiante');
   filas.forEach(function(r,i){
-    if(!r[0])e.push('Nombre del estudiante '+(i+1));
-    else if(!r[1])e.push('RUT de '+r[0]);
-    else if(!rutValido(r[1]))e.push('El RUT de '+r[0]+' no es válido');
+    if(!r[0])e.push('Nombres del estudiante '+(i+1));
+    else if(!r[1])e.push('Apellidos de '+r[0]);
   });
-  if(v('f_n')&&filas.length&&+v('f_n')!==filas.length)e.push('La nómina tiene '+filas.length+' estudiantes, pero el N.º declarado es '+v('f_n'));
-  [['f_hini','Horario de inicio'],['f_hfin','Horario de término']].forEach(function(p){if(!horaOk(p[0]))e.push(p[1]+': usa el formato de 24 horas HH:MM (por ejemplo 14:30)')});
   if(!$('f_img').checked)e.push('Declaración sobre las autorizaciones de uso de imágenes');
   showErrs('errs2',e);
   if(e.length){$('out2').hidden=true;$('errs2').scrollIntoView({behavior:'smooth'});return}
   var L=['FICHA DE IDENTIFICACIÓN DE VISITAS – DEPARTAMENTO DE QUÍMICA UMCE','(Visita ratificada por la Dirección del Departamento de Química)',''];
-  L.push('Establecimiento educacional: '+v('f_cole'));
-  L.push('Fecha y horario: '+fdate(v('f_fecha'))+', '+hrs(v('f_hini'),v('f_hfin')));
-  L.push('Actividad: '+v('f_act'));
-  L.push('N.º de estudiantes: '+v('f_n'));
-  L.push('Profesor/a (establecimiento educacional): '+v('f_prof'));
-  L.push('Correo profesor/a: '+v('f_mail'));
-  L.push('Académico/a encargado/a (UMCE): '+v('f_acad'));
+  L.push('Establecimiento educacional: '+visita.c);
+  L.push('Fecha y horario: '+fdate(visita.f)+(visita.h?', '+visita.h:''));
+  if(visita.a)L.push('Actividad: '+visita.a);
+  L.push('N.º de estudiantes: '+filas.length);
+  if(visita.p)L.push('Profesor/a (establecimiento educacional): '+visita.p);
+  if(visita.m)L.push('Correo profesor/a: '+visita.m);
+  L.push('Académico/a encargado/a (UMCE): '+ACAD);
   L.push('Código de visita: VIS-'+visita.i,'');
-  L.push('N.º | Nombre estudiante | RUT');
+  L.push('N.º | Nombres | Apellidos');
   filas.forEach(function(r,i){L.push((i+1)+' | '+r[0]+' | '+r[1])});
   L.push('','AUTORIZACIÓN DE USO DE IMÁGENES');
   L.push('El establecimiento declara contar con las autorizaciones firmadas por los apoderados de los estudiantes para el uso de fotografías y videos de esta actividad en las redes sociales, el sitio web y el podcast del Laboratorio MACEDONIA (fines educativos y de difusión, sin fines comerciales y sin publicar nombres), las conserva y las pondrá a disposición del laboratorio si se solicitan, e informará qué estudiantes no cuentan con autorización para excluirlos de los registros.');
-  setupOut('2','Ficha de identificación de visitas – '+v('f_cole')+' – '+fdate(v('f_fecha')),L.join('\n'),'');
+  setupOut('2','Ficha de identificación de visitas – '+visita.c+' – '+fdate(visita.f),L.join('\n'));
 });
 })();
