@@ -62,7 +62,7 @@ function generarClaves(){
   if (props.getProperty('CLAVE_PRIVADA')) throw new Error('Ya existe CLAVE_PRIVADA; no se sobrescribe. Bórrala a mano si de verdad quieres cambiarla.');
   var semilla = [];
   for (var i = 0; i < 4; i++) semilla = semilla.concat(utf8_(Utilities.getUuid() + Utilities.getUuid() + new Date().getTime()));
-  var d = P256.bytesToInt(sha256_(semilla)) % (P256.n - 1n) + 1n;
+  var d = P256.bytesToInt(sha256_(semilla)) % (P256.n - B1) + B1;
   props.setProperty('CLAVE_PRIVADA', b64u_(P256.intToBytes32(d)));
   mostrarClavePublica();
 }
