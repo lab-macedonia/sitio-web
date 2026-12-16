@@ -1,5 +1,5 @@
 /* Formulario de visitas de colegios · Departamento de Química UMCE.
-   La solicitud (etapa 1) se envía por FormSubmit; la ficha con RUT (etapa 2) NO se envía: solo correo manual.
+   La solicitud (etapa 1) se envía al script de Google del laboratorio (assets/js/envio.js); la ficha con RUT (etapa 2) NO se envía: solo correo manual.
    La etapa 2 se habilita con un código de visita firmado por el laboratorio (assets/js/visitas-codigo.js). */
 (function(){
 'use strict';
@@ -89,7 +89,7 @@ $('act').addEventListener('change',function(){$('s_otra').hidden=v('act')!=='otr
 (function(){var d=new Date();$('fsol').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 
 /* secciones condicionales */
-[['c_lab','s_lab'],['c_sala','s_sala'],['c_reac','s_reac'],['c_est','s_est'],['c_otro','s_otro']].forEach(function(p){
+[['c_est','s_est'],['c_otro','s_otro']].forEach(function(p){
   $(p[0]).addEventListener('change',function(){$(p[1]).hidden=!$(p[0]).checked});
 });
 
@@ -110,16 +110,6 @@ function checkPlazo(){
   return n;
 }
 $('fsol').addEventListener('change',checkPlazo);$('fact').addEventListener('change',checkPlazo);
-
-/* tabla de reactivos */
-function addReac(){
-  var tr=document.createElement('tr');
-  tr.innerHTML='<td><input aria-label="Reactivo"></td><td><input aria-label="Solución"></td><td><input aria-label="Material"></td><td><input aria-label="Otros"></td><td><button type="button" class="vc-btn vc-btn--sec vc-btn--sm" aria-label="Quitar fila">×</button></td>';
-  tr.querySelector('button').addEventListener('click',function(){tr.remove()});
-  tbl('treac').tBodies[0].appendChild(tr);
-}
-for(var i=0;i<3;i++)addReac();
-$('addreac').addEventListener('click',addReac);
 
 /* RUT */
 function rutLimpio(s){return s.replace(/[^0-9kK]/g,'').toUpperCase()}
@@ -150,7 +140,7 @@ $('prefill').addEventListener('click',function(){
   $('f_act').value=actividad();$('f_n').value=v('nest');$('f_prof').value=v('prof');$('f_mail').value=v('mail');
 });
 
-/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio; FormSubmit como respaldo) */
+/* envío: lo resuelve assets/js/envio.js (Google Apps Script del laboratorio) */
 function enviar(btn,msg,destino,asunto,campos,cc,replyto,okMsg,meta){
   btn.disabled=true;msg.className='vc-note';msg.textContent='Enviando…';
   window.EnvioLab.enviar({formulario:'visitas',asunto:asunto,campos:campos,meta:meta,replyto:replyto,destino:destino,web:($('web')||{}).value})
@@ -196,8 +186,8 @@ $('gen1').addEventListener('click',function(){
   if(!v('fsol'))e.push('Fecha de solicitud');
   if(!v('act'))e.push('Actividad que desea desarrollar');else if(!actividad())e.push('Indicar cuál es la otra actividad');
   if(!v('fact')||!v('hini'))e.push('Fecha y horario de la actividad');
-  var esp=['c_lab','c_sala','c_reac','c_est','c_otro'].some(function(i){return $(i).checked});
-  if(!esp)e.push('Marca al menos un espacio o recurso (basta con marcar la opción; los detalles son opcionales)');
+  var esp=['c_lab','c_sala','c_est','c_otro'].some(function(i){return $(i).checked});
+  if(!esp)e.push('Marca al menos un espacio o recurso');
   [['hini','Horario de inicio'],['hfin','Horario de término'],['hllega','Hora de llegada'],['hsale','Hora de salida']].forEach(function(p){if(!horaOk(p[0]))e.push(p[1]+': usa el formato de 24 horas HH:MM (por ejemplo 14:30)')});
   var n=checkPlazo();
   if(n!==null&&n<15)e.push('Antelación mínima de 15 días hábiles');
@@ -217,34 +207,24 @@ $('gen1').addEventListener('click',function(){
   L.push('4. Tipo de actividad: '+actividadFull());
   L.push('5. Fecha y horario: '+fdate(v('fact'))+', '+hrs(v('hini'),v('hfin')),'');
   L.push('III. ESPACIOS QUE SOLICITA USAR');
-  L.push('6. Laboratorio: '+($('c_lab').checked?'SÍ'+(v('lab_txt')?' – '+v('lab_txt'):''):'No'));
-  L.push('7. Sala de clases: '+($('c_sala').checked?'SÍ'+(v('sala_txt')?' – '+v('sala_txt'):''):'No'));
-  L.push('8. Reactivos: '+($('c_reac').checked?'SÍ':'No'));
-  if($('c_reac').checked){
-    Array.prototype.map.call(tbl('treac').tBodies[0].rows,function(r){return Array.prototype.map.call(r.querySelectorAll('input'),function(i){return i.value.trim()})})
-      .filter(function(r){return r.some(function(x){return x})})
-      .forEach(function(r,i){L.push('    '+(i+1)+') Reactivo: '+(r[0]||'-')+' | Solución: '+(r[1]||'-')+' | Material: '+(r[2]||'-')+' | Otros: '+(r[3]||'-'))});
+  L.push('6. Laboratorio: '+($('c_lab').checked?'SÍ':'No'));
+  L.push('7. Sala de clases: '+($('c_sala').checked?'SÍ':'No'));
+  L.push('8. Estacionamiento: '+($('c_est').checked?'SÍ':'No'));
+  if($('c_est').checked){
+    if(v('transp'))L.push('    Tipo de transporte: '+v('transp'));
+    if(v('patente'))L.push('    Patente(s): '+v('patente'));
+    if(v('hllega')||v('hsale'))L.push('    Horario aproximado: '+(v('hllega')?'llegada '+v('hllega'):'')+(v('hllega')&&v('hsale')?', ':'')+(v('hsale')?'salida '+v('hsale'):'')+' h');
   }
-  L.push('9. Estacionamiento: '+($('c_est').checked?'SÍ':'No'));
-  if($('c_est').checked){if(v('transp'))L.push('    Tipo de transporte: '+v('transp'));if(v('hllega')||v('hsale'))L.push('    Horario aproximado: '+(v('hllega')?'llegada '+v('hllega'):'')+(v('hllega')&&v('hsale')?', ':'')+(v('hsale')?'salida '+v('hsale'):'')+' h')}
-  L.push('10. Otros: '+($('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No'),'');
+  L.push('9. Otros: '+($('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No'),'');
   L.push('Quedo atento/a a la confirmación por escrito. Saludos cordiales,',v('prof'));
   var cc='';
-  var si=function(id,txt){return $(id).checked?'Sí'+(txt?' – '+txt:''):'No'};
-  var reac='No';
-  if($('c_reac').checked){
-    var fr=Array.prototype.map.call(tbl('treac').tBodies[0].rows,function(r){return Array.prototype.map.call(r.querySelectorAll('input'),function(i){return i.value.trim()})})
-      .filter(function(r){return r.some(function(x){return x})})
-      .map(function(r){return 'Reactivo: '+(r[0]||'-')+' | Solución: '+(r[1]||'-')+' | Material: '+(r[2]||'-')+' | Otros: '+(r[3]||'-')});
-    reac='Sí'+(fr.length?' – '+fr.join(' · '):'');
-  }
   var campos=[
     ['Solicitud','Visita de colegio al Departamento de Química'],
     ['Fecha de solicitud',fdate(v('fsol'))],['Académico/a encargado/a (UMCE)',ACAD],
     ['Establecimiento',v('cole')],['N.º de estudiantes',v('nest')],['Profesor/a encargado/a',v('prof')],['Correo del profesor/a',v('mail')],
     ['Actividad',actividadFull()],['Fecha de la actividad',fdate(v('fact'))],['Horario',hrs(v('hini'),v('hfin'))],
-    ['Laboratorio',si('c_lab',v('lab_txt'))],['Sala de clases',si('c_sala',v('sala_txt'))],['Reactivos y materiales',reac],
-    ['Estacionamiento',$('c_est').checked?'Sí'+[v('transp'),v('hllega')?'llegada '+v('hllega')+' h':'',v('hsale')?'salida '+v('hsale')+' h':''].filter(Boolean).map(function(x,i){return (i?', ':' – ')+x}).join(''):'No'],
+    ['Laboratorio',$('c_lab').checked?'Sí':'No'],['Sala de clases',$('c_sala').checked?'Sí':'No'],
+    ['Estacionamiento',$('c_est').checked?'Sí'+[v('transp'),v('patente')?'patente(s) '+v('patente'):'',v('hllega')?'llegada '+v('hllega')+' h':'',v('hsale')?'salida '+v('hsale')+' h':''].filter(Boolean).map(function(x,i){return (i?', ':' – ')+x}).join(''):'No'],
     ['Otros requerimientos',$('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No']
   ];
   setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),cc,v('mail'),campos,{colegio:v('cole'),nest:v('nest'),prof:v('prof'),correo:v('mail'),actividad:actividadFull(),fecha:v('fact'),horario:hrs(v('hini'),v('hfin'))});
