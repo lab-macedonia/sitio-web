@@ -4,7 +4,7 @@
    como respaldo. Pegar aquí la URL que termina en /exec (ver apps-script/README.md). */
 (function(root){
 'use strict';
-var URL_SCRIPT='';
+var URL_SCRIPT='https://script.google.com/macros/s/AKfycbzXF0NRNvd0R9AOketzk79vmQwgLt9KsN7-q0gAG9GhmPew5377oCRhNCzrzUw2wcoZ/exec';
 
 function viaScript(p){
   /* text/plain evita la comprobación previa (preflight) de CORS, que Apps Script no responde */
