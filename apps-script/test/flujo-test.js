@@ -16,10 +16,10 @@ class Hoja {
     getValue: () => (h.f[r - 1] || [])[c - 1],
     setValue: v => { h.f[r - 1] = h.f[r - 1] || []; h.f[r - 1][c - 1] = v; return h.range; },
     setValues: v => { h.f[r - 1] = v[0].slice(); return {setFontWeight: () => ({setBackground: () => ({setFontColor: () => 0})})}; },
-    setDataValidation: () => 0, getSheet: () => h, getColumn: () => c, getLastColumn: () => c + (nc_ || 1) - 1, getRow: () => r, getLastRow: () => r + (nr || 1) - 1 }; }
+    setDataValidation: () => 0, setNumberFormat: () => ({setValue: v => { h.f[r - 1][c - 1] = v; }}), getSheet: () => h, getColumn: () => c, getLastColumn: () => c + (nc_ || 1) - 1, getRow: () => r, getLastRow: () => r + (nr || 1) - 1 }; }
   setFrozenRows(){} setColumnWidth(){}
 }
-const SpreadsheetApp = {getActive: () => ({getSheetByName: n => hojas[n], insertSheet: n => hojas[n] = new Hoja(n), getUrl: () => 'https://docs.google.com/spreadsheets/d/X', getSheets: () => []}),
+const SpreadsheetApp = {getActive: () => ({getSpreadsheetTimeZone: () => 'America/Santiago', getSheetByName: n => hojas[n], insertSheet: n => hojas[n] = new Hoja(n), getUrl: () => 'https://docs.google.com/spreadsheets/d/X', getSheets: () => []}),
   newDataValidation: () => ({requireValueInList: () => ({setAllowInvalid: () => ({build: () => 0})})})};
 const Utilities = {DigestAlgorithm: {SHA_256: 1},
   computeDigest: (a, b) => signed(nc.createHash('sha256').update(toBuf(b)).digest()),
@@ -27,7 +27,7 @@ const Utilities = {DigestAlgorithm: {SHA_256: 1},
   base64EncodeWebSafe: b => toBuf(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'),
   base64DecodeWebSafe: s => signed(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64')),
   newBlob: s => ({getBytes: () => signed(Buffer.from(s, 'utf8'))}), getUuid: () => nc.randomUUID(),
-  formatDate: (d, tz, fmt) => fmt.startsWith('yyyyMM') ? '2026121616' : new Date().toISOString().slice(0, fmt.length === 10 ? 10 : 16).replace('T', ' ')};
+  formatDate: (d, tz, fmt) => fmt === 'yyyy-MM-dd' && tz ? new Intl.DateTimeFormat('en-CA', {timeZone: tz}).format(d) : fmt.startsWith('yyyyMM') ? '2026121616' : new Date().toISOString().slice(0, fmt.length === 10 ? 10 : 16).replace('T', ' ')};
 const cache = {}; 
 const ctx = {BigInt, Error, JSON, Math, Date, Array, String, Utilities, SpreadsheetApp, console, Logger: {log: console.log},
   PropertiesService: {getScriptProperties: () => ({getProperty: k => props[k], setProperty: (k, v) => props[k] = v})},
@@ -56,6 +56,7 @@ let fallos = 0; const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m)
   ok(JSON.parse(ctx.doPost({postData: {contents: JSON.stringify({...body, web: 'robot'})}}).t).ok === true && hojas.Visitas.f.length === 2, 'campo trampa: se ignora');
   ok(JSON.parse(ctx.doPost({postData: {contents: '{{'}}).t).ok === false, 'JSON inválido no rompe');
 
+  hojas.Visitas.f[1][10] = new Date(fecha + 'T00:00:00-03:00'); // como la devuelve la planilla cuando convierte el texto en fecha
   hojas.Visitas.f[1][1] = 'Aprobada';
   ctx.alEditar({range: hojas.Visitas.getRange(2, 2)});
   const fila = hojas.Visitas.f[1];
