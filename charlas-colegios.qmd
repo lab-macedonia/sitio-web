@@ -100,7 +100,8 @@ Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde es
   </fieldset>
 
   <div class="vc-card">
-    <div id="errs" aria-live="polite"></div>
+    <div class="visually-hidden" aria-hidden="true"><label>No completar este campo<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+      <div id="errs" aria-live="polite"></div>
     <button class="vc-btn" id="gen" type="button">Generar solicitud</button>
     <div id="out" hidden>
       <p class="vc-meta"><strong>Para:</strong> <span id="para"></span></p>
@@ -116,6 +117,7 @@ Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde es
     </div>
   </div>
 </div>
+<script src="assets/js/envio.js" defer></script>
 <script src="assets/js/charlas.js" defer></script>
 ```
 
