@@ -126,6 +126,7 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
     </fieldset>
 
     <div class="vc-card">
+      <div class="visually-hidden" aria-hidden="true"><label>No completar este campo<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
       <div id="errs" aria-live="polite"></div>
       <button class="vc-btn" id="gen1" type="button">Generar solicitud</button>
       <div id="out1" hidden>
@@ -212,6 +213,7 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
     </div>
   </div>
 </div>
+<script src="assets/js/envio.js" defer></script>
 <script src="assets/js/visitas-codigo.js" defer></script>
 <script src="assets/js/visitas.js" defer></script>
 ```
