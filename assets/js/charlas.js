@@ -36,6 +36,26 @@ $('t_charla').addEventListener('change',aplicaTipo);$('t_exp').addEventListener(
 $('act').addEventListener('change',function(){$('s_otra').hidden=v('act')!=='otra'});
 
 function selectText(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+/* horas en formato de 24 h (HH:MM): campos de texto, para que no dependan del AM/PM del navegador */
+function normHora(t){
+  var m=String(t).trim().replace(/[.hH]/g,':').match(/^(\d{1,2})(?::?(\d{2}))?$/);
+  if(!m)return null;
+  var h=+m[1],mi=m[2]?+m[2]:0;
+  if(h>23||mi>59)return null;
+  return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+}
+function horaOk(id){var t=v(id);return !t||/^([01]\d|2[0-3]):[0-5]\d$/.test(t)}
+Array.prototype.forEach.call(document.querySelectorAll('input.vc-time'),function(el){
+  el.addEventListener('input',function(){
+    var d=el.value.replace(/\D/g,'').slice(0,4);
+    if(d.length>2&&el.value.indexOf(':')<0)el.value=d.slice(0,2)+':'+d.slice(2);
+  });
+  el.addEventListener('blur',function(){
+    var t=el.value.trim(),n=t?normHora(t):'';
+    if(n)el.value=n;
+    var bad=!!t&&!n;el.classList.toggle('vc-invalid',bad);el.setAttribute('aria-invalid',bad);
+  });
+});
 function showErrs(list){
   $('errs').innerHTML=list.length?'<div class="vc-note vc-note--warn"><strong>Falta completar:</strong><ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'';
 }
@@ -57,6 +77,7 @@ $('gen').addEventListener('click',function(){
   else if(v('f1')<=hoy)e.push('La fecha preferente debe ser posterior a hoy');
   if(v('f2')&&v('f2')<=hoy)e.push('La fecha alternativa debe ser posterior a hoy');
   if(!v('hini'))e.push('Horario');
+  [['hini','Horario de inicio'],['hfin','Horario de término']].forEach(function(p){if(!horaOk(p[0]))e.push(p[1]+': usa el formato de 24 horas HH:MM (por ejemplo 14:30)')});
   showErrs(e);
   if(e.length){$('out').hidden=true;$('errs').scrollIntoView({behavior:'smooth'});return}
 
