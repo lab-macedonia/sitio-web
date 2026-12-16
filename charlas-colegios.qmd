@@ -10,7 +10,7 @@ El Laboratorio MACEDONIA puede ir a tu establecimiento para realizar una **charl
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde esta página y te responderemos al correo que indiques. Si prefieres, también puedes abrirla en tu programa de correo, copiarla o descargarla. Si tu colegio quiere venir a las dependencias de la UMCE, revisa en cambio la página de [visitas de colegios](visitas-colegios.qmd).
+Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde esta página y te responderemos al correo que indiques. Si tu colegio quiere venir a las dependencias de la UMCE, revisa en cambio la página de [visitas de colegios](visitas-colegios.qmd).
 :::
 
 ```{=html}
@@ -109,11 +109,8 @@ Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde es
       <pre id="body" tabindex="0"></pre>
       <div class="vc-actions">
         <button class="vc-btn" id="send" type="button">Enviar solicitud</button>
-        <button class="vc-btn vc-btn--sec" id="copy" type="button">Copiar texto</button>
-        <a class="vc-btn vc-btn--sec" id="mailto" href="#">Abrir en el correo</a>
-        <button class="vc-btn vc-btn--sec" id="dl" type="button">Descargar .txt</button>
       </div>
-      <p class="vc-note" id="msg" role="status">Revisa el texto y presiona «Enviar solicitud». Si el envío falla, copia el texto o ábrelo en tu correo y mándalo al laboratorio.</p>
+      <p class="vc-note" id="msg" role="status">Revisa el texto y presiona «Enviar solicitud»: llega directamente al Laboratorio MACEDONIA.</p>
     </div>
   </div>
 </div>

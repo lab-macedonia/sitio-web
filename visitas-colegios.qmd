@@ -20,7 +20,7 @@ Si eres profesor/a y quieres que el laboratorio vaya a tu colegio, usa el formul
 ::: {.callout-note}
 ## Cómo funciona
 
-Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye los RUT de los estudiantes y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio. Si prefieres, la solicitud también puedes abrirla en tu programa de correo, copiarla o descargarla.
+Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta página al Laboratorio MACEDONIA, que la **procesa y la gestiona con la Dirección del Departamento de Química**. Si la respuesta es positiva, te enviaremos por correo un **código de visita** (o un enlace que ya lo incluye): **recién entonces se habilita la ficha de identificación (pestaña 2)**, que incluye los RUT de los estudiantes y una declaración sobre las autorizaciones de uso de imágenes. Esa ficha no se almacena en esta página: se genera para que la copies o la mandes por correo al laboratorio.
 :::
 
 ```{=html}
@@ -117,11 +117,8 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
         <pre id="body1" tabindex="0"></pre>
         <div class="vc-actions">
           <button class="vc-btn" id="send1" type="button">Enviar solicitud</button>
-          <button class="vc-btn vc-btn--sec" id="copy1" type="button">Copiar texto</button>
-          <a class="vc-btn vc-btn--sec" id="mailto1" href="#">Abrir en el correo</a>
-          <button class="vc-btn vc-btn--sec" id="dl1" type="button">Descargar .txt</button>
         </div>
-        <p class="vc-note" id="msg1" role="status">Revisa el texto y presiona «Enviar solicitud»: llega al Laboratorio MACEDONIA. Si prefieres, usa «Abrir en el correo» o copia el texto.</p>
+        <p class="vc-note" id="msg1" role="status">Revisa el texto y presiona «Enviar solicitud»: llega directamente al Laboratorio MACEDONIA.</p>
       </div>
     </div>
   </div>
@@ -141,23 +138,8 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
     <p class="vc-note vc-note--warn">Completa esta ficha <strong>solo cuando recibas una respuesta positiva</strong> a tu solicitud: los RUT se envían únicamente después de esa confirmación.</p>
     <fieldset class="vc-card">
       <legend>Ficha de identificación de visitas</legend>
-      <button class="vc-btn vc-btn--sec vc-btn--sm" id="prefill" type="button">Rellenar con los datos de la solicitud</button>
-      <label for="f_cole">Establecimiento educacional</label><input type="text" id="f_cole">
-      <div class="vc-row">
-        <div><label for="f_fecha">Fecha</label><input type="date" id="f_fecha"></div>
-        <div class="vc-row vc-row--tight">
-          <div><label for="f_hini">Desde</label><input type="text" class="vc-time" id="f_hini" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
-          <div><label for="f_hfin">Hasta</label><input type="text" class="vc-time" id="f_hfin" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
-        </div>
-      </div>
-      <label for="f_act">Actividad</label><input type="text" id="f_act">
-      <div class="vc-row">
-        <div><label for="f_n">N.º de estudiantes</label><input type="number" id="f_n" min="1" inputmode="numeric"></div>
-        <div></div>
-      </div>
-      <label for="f_prof">Profesor/a (establecimiento educacional)</label><input type="text" id="f_prof">
-      <label for="f_mail">Correo del profesor/a</label><input type="email" id="f_mail" inputmode="email">
-      <label for="f_acad">Académico/a encargado/a (UMCE)</label><input type="text" id="f_acad" value="Germán Barriga González" readonly>
+      <p class="vc-note">Estos datos de la visita ya vienen en tu código de visita, no es necesario escribirlos otra vez:</p>
+      <ul class="vc-resumen" id="f_resumen"></ul>
 
       <h2 class="vc-h3">Nómina de estudiantes</h2>
       <div class="vc-scroll">

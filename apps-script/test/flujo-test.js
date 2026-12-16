@@ -65,6 +65,7 @@ let fallos = 0; const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m)
   const codigo = fila[3].split('#codigo=')[1];
   const v = await globalThis.VisitasCodigo.verificar(codigo, {kty: 'EC', crv: 'P-256', x: jpub.x, y: jpub.y});
   ok(v.ok && v.datos.c === 'Liceo A' && v.datos.f === fecha, 'el verificador del sitio acepta el código');
+  ok(v.datos.p === 'Ana Pérez' && v.datos.m === 'ana@liceo.cl' && v.datos.a === 'Ácido-base' && v.datos.h === '10:00 a 12:00 h', 'el código lleva profesor/a, correo, actividad y horario');
   ctx.alEditar({range: hojas.Visitas.getRange(2, 2)});
   ok(correos.length === 2, 'no reenvía si ya tiene código');
   console.log('\nCorreo al profesor/a:\n' + correos[1].subject + '\n' + correos[1].body);

@@ -79,10 +79,13 @@ function mostrarClavePublica(){
 }
 
 /* ---------- código de visita ---------- */
-function crearCodigo_(colegio, fecha){
+/* extra (opcional): {p: profesor/a, m: correo, a: actividad, h: horario}. Van dentro del código para que la ficha de la etapa 2 no los pida otra vez. */
+function crearCodigo_(colegio, fecha, extra){
   var ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = sha256_(utf8_(Utilities.getUuid() + Utilities.getUuid())), id = '';
   for (var i = 0; i < 6; i++) id += ALFABETO.charAt(r[i] % ALFABETO.length);
   var carga = {i: id, c: colegio, f: fecha, e: sumarDias_(fecha, DIAS_VIGENCIA)};
+  var largo = {p: 80, m: 80, a: 120, h: 40};
+  Object.keys(largo).forEach(function(k){ var t = extra && extra[k] ? limpiar_(extra[k], largo[k]) : ''; if (t) carga[k] = t; });
   var cargaB64 = b64u_(utf8_(JSON.stringify(carga)));
   var firma = P256.firmar(claveD_(), utf8_('MAC1.' + cargaB64), sha256_, hmac_);
   return {datos: carga, codigo: 'MAC1.' + cargaB64 + '.' + b64u_(firma)};
@@ -162,7 +165,7 @@ function aprobarFila_(sh, f){
     var nota = sh.getRange(f, 5);
     if (!colegio || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { nota.setValue('Sin código: falta establecimiento o fecha válida (AAAA-MM-DD)'); return; }
     var c;
-    try { c = crearCodigo_(colegio, fecha); } catch (err) { nota.setValue('Sin código: ' + err.message); return; }
+    try { c = crearCodigo_(colegio, fecha, {p: prof, m: correo, a: String(v[9]).trim(), h: String(v[11]).trim()}); } catch (err) { nota.setValue('Sin código: ' + err.message); return; }
     var enlace = SITIO + 'visitas-colegios.html#codigo=' + c.codigo;
     sh.getRange(f, 3).setValue('VIS-' + c.datos.i);
     sh.getRange(f, 4).setValue(enlace);

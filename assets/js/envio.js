@@ -13,5 +13,21 @@ function enviar(p){
     .then(function(r){return r.json()})
     .then(function(d){if(!d||d.ok!==true)throw new Error((d&&d.mensaje)||'error')});
 }
-root.EnvioLab={enviar:enviar};
+/* Envía y muestra el avance en ui.mensaje: «Enviando…» mientras espera, y luego el resultado.
+   ui: {boton, bloquear:[otros botones], mensaje, ok, contacto} */
+function enviarConAviso(p,ui){
+  var bloqueo=[ui.boton].concat(ui.bloquear||[]).filter(Boolean),m=ui.mensaje;
+  bloqueo.forEach(function(b){b.disabled=true});
+  m.className='vc-note vc-note--wait';m.setAttribute('aria-busy','true');
+  m.textContent='Enviando la solicitud… espera unos segundos y no cierres ni recargues la página.';
+  return enviar(p).then(function(){
+    (ui.bloquear||[]).forEach(function(b){b.disabled=false}); /* el botón de enviar queda desactivado: evita duplicar la solicitud */
+    m.className='vc-note vc-note--ok';m.textContent=ui.ok;
+  },function(err){
+    bloqueo.forEach(function(b){b.disabled=false});
+    m.className='vc-note vc-note--warn';
+    m.textContent='No se pudo enviar'+(err&&err.name==='Error'&&err.message&&err.message!=='error'?' ('+err.message+')':'')+'. Inténtalo de nuevo en unos minutos o escribe a '+ui.contacto+'.';
+  }).then(function(){m.removeAttribute('aria-busy')});
+}
+root.EnvioLab={enviar:enviar,enviarConAviso:enviarConAviso};
 })(window);
