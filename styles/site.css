@@ -161,7 +161,7 @@ table{color:var(--text)}
 .vc-card legend{float:left;width:100%;padding:0;margin:0 0 .6rem;font-family:'Manrope',system-ui,sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent-text)}
 .vc label{display:block;font-weight:700;font-size:.93rem;color:var(--ink);margin:.9rem 0 .25rem}
 .vc-opt{font-weight:400;color:var(--muted)}
-.vc input[type=text],.vc input[type=email],.vc input[type=date],.vc input[type=time],.vc input[type=number],.vc textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.vc input[type=text],.vc input[type=email],.vc input[type=date],.vc input[type=time],.vc input.vc-time,.vc input[type=number],.vc textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .vc-card legend+*{clear:both}
 .vc select{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .vc textarea{min-height:5rem;resize:vertical}

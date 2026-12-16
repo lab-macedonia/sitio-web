@@ -12,6 +12,27 @@ function fdate(s){if(!s)return '';var p=s.split('-');return p[2]+'-'+p[1]+'-'+p[
 function hrs(a,b){return a&&b?a+' a '+b+' h':(a?'desde '+a+' h':'')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+/* horas en formato de 24 h (HH:MM): campos de texto, para que no dependan del AM/PM del navegador */
+function normHora(t){
+  var m=String(t).trim().replace(/[.hH]/g,':').match(/^(\d{1,2})(?::?(\d{2}))?$/);
+  if(!m)return null;
+  var h=+m[1],mi=m[2]?+m[2]:0;
+  if(h>23||mi>59)return null;
+  return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+}
+function horaOk(id){var t=v(id);return !t||/^([01]\d|2[0-3]):[0-5]\d$/.test(t)}
+Array.prototype.forEach.call(document.querySelectorAll('input.vc-time'),function(el){
+  el.addEventListener('input',function(){
+    var d=el.value.replace(/\D/g,'').slice(0,4);
+    if(d.length>2&&el.value.indexOf(':')<0)el.value=d.slice(0,2)+':'+d.slice(2);
+  });
+  el.addEventListener('blur',function(){
+    var t=el.value.trim(),n=t?normHora(t):'';
+    if(n)el.value=n;
+    var bad=!!t&&!n;el.classList.toggle('vc-invalid',bad);el.setAttribute('aria-invalid',bad);
+  });
+});
+
 /* pestañas */
 var tabs=[$('vc-t1'),$('vc-t2')],panels=[$('vc-p1'),$('vc-p2')];
 function tab(i,focus){
@@ -143,9 +164,9 @@ function enviar(btn,msg,destino,asunto,campos,cc,replyto,okMsg){
       if(d.success!==true&&d.success!=='true')throw new Error(d.message||'error');
       msg.className='vc-note vc-note--ok';msg.textContent=okMsg||'Solicitud enviada. Recibirás respuesta en el correo que indicaste.';
     })
-    .catch(function(){
+    .catch(function(err){
       btn.disabled=false;msg.className='vc-note vc-note--warn';
-      msg.textContent='No se pudo enviar. Usa «Abrir en el correo» o copia el texto y envíalo a '+destino+'.';
+      msg.textContent='No se pudo enviar'+(err&&err.message&&err.message!=='error'&&err.name==='Error'?' ('+err.message+')':'')+'. Usa «Abrir en el correo» o copia el texto y envíalo a '+destino+'.';
     });
 }
 
@@ -183,10 +204,8 @@ $('gen1').addEventListener('click',function(){
   if(!v('act'))e.push('Actividad que desea desarrollar');else if(!actividad())e.push('Indicar cuál es la otra actividad');
   if(!v('fact')||!v('hini'))e.push('Fecha y horario de la actividad');
   var esp=['c_lab','c_sala','c_reac','c_est','c_otro'].some(function(i){return $(i).checked});
-  if(!esp)e.push('Al menos un espacio o recurso (o marca «Otros» e indica que no requiere ninguno)');
-  if($('c_lab').checked&&!v('lab_txt'))e.push('Laboratorio y horario');
-  if($('c_sala').checked&&!v('sala_txt'))e.push('Sala y horario');
-  if($('c_est').checked&&(!v('transp')||!v('hllega')))e.push('Transporte y hora de llegada (estacionamiento)');
+  if(!esp)e.push('Marca al menos un espacio o recurso (basta con marcar la opción; los detalles son opcionales)');
+  [['hini','Horario de inicio'],['hfin','Horario de término'],['hllega','Hora de llegada'],['hsale','Hora de salida']].forEach(function(p){if(!horaOk(p[0]))e.push(p[1]+': usa el formato de 24 horas HH:MM (por ejemplo 14:30)')});
   var n=checkPlazo();
   if(n!==null&&n<15)e.push('Antelación mínima de 15 días hábiles');
   showErrs('errs',e);
@@ -205,8 +224,8 @@ $('gen1').addEventListener('click',function(){
   L.push('4. Tipo de actividad: '+actividadFull());
   L.push('5. Fecha y horario: '+fdate(v('fact'))+', '+hrs(v('hini'),v('hfin')),'');
   L.push('III. ESPACIOS QUE SOLICITA USAR');
-  L.push('6. Laboratorio: '+($('c_lab').checked?'SÍ – '+v('lab_txt'):'No'));
-  L.push('7. Sala de clases: '+($('c_sala').checked?'SÍ – '+v('sala_txt'):'No'));
+  L.push('6. Laboratorio: '+($('c_lab').checked?'SÍ'+(v('lab_txt')?' – '+v('lab_txt'):''):'No'));
+  L.push('7. Sala de clases: '+($('c_sala').checked?'SÍ'+(v('sala_txt')?' – '+v('sala_txt'):''):'No'));
   L.push('8. Reactivos: '+($('c_reac').checked?'SÍ':'No'));
   if($('c_reac').checked){
     Array.prototype.map.call(tbl('treac').tBodies[0].rows,function(r){return Array.prototype.map.call(r.querySelectorAll('input'),function(i){return i.value.trim()})})
@@ -214,7 +233,7 @@ $('gen1').addEventListener('click',function(){
       .forEach(function(r,i){L.push('    '+(i+1)+') Reactivo: '+(r[0]||'-')+' | Solución: '+(r[1]||'-')+' | Material: '+(r[2]||'-')+' | Otros: '+(r[3]||'-'))});
   }
   L.push('9. Estacionamiento: '+($('c_est').checked?'SÍ':'No'));
-  if($('c_est').checked){L.push('    Tipo de transporte: '+v('transp'));L.push('    Horario aproximado: llegada '+v('hllega')+(v('hsale')?', salida '+v('hsale'):'')+' h')}
+  if($('c_est').checked){if(v('transp'))L.push('    Tipo de transporte: '+v('transp'));if(v('hllega')||v('hsale'))L.push('    Horario aproximado: '+(v('hllega')?'llegada '+v('hllega'):'')+(v('hllega')&&v('hsale')?', ':'')+(v('hsale')?'salida '+v('hsale'):'')+' h')}
   L.push('10. Otros: '+($('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No'),'');
   L.push('Quedo atento/a a la confirmación por escrito. Saludos cordiales,',v('prof'));
   var cc='';
@@ -232,7 +251,7 @@ $('gen1').addEventListener('click',function(){
     ['Establecimiento',v('cole')],['N.º de estudiantes',v('nest')],['Profesor/a encargado/a',v('prof')],['Correo del profesor/a',v('mail')],
     ['Actividad',actividadFull()],['Fecha de la actividad',fdate(v('fact'))],['Horario',hrs(v('hini'),v('hfin'))],
     ['Laboratorio',si('c_lab',v('lab_txt'))],['Sala de clases',si('c_sala',v('sala_txt'))],['Reactivos y materiales',reac],
-    ['Estacionamiento',$('c_est').checked?'Sí – '+v('transp')+', llegada '+v('hllega')+(v('hsale')?', salida '+v('hsale'):'')+' h':'No'],
+    ['Estacionamiento',$('c_est').checked?'Sí'+[v('transp'),v('hllega')?'llegada '+v('hllega')+' h':'',v('hsale')?'salida '+v('hsale')+' h':''].filter(Boolean).map(function(x,i){return (i?', ':' – ')+x}).join(''):'No'],
     ['Otros requerimientos',$('c_otro').checked&&v('otro_txt')?v('otro_txt'):'No']
   ];
   setupOut('1','Solicitud de visita de colegio – '+v('cole')+' – '+fdate(v('fact')),L.join('\n'),cc,v('mail'),campos);
@@ -253,6 +272,7 @@ $('gen2').addEventListener('click',function(){
     else if(!rutValido(r[1]))e.push('El RUT de '+r[0]+' no es válido');
   });
   if(v('f_n')&&filas.length&&+v('f_n')!==filas.length)e.push('La nómina tiene '+filas.length+' estudiantes, pero el N.º declarado es '+v('f_n'));
+  [['f_hini','Horario de inicio'],['f_hfin','Horario de término']].forEach(function(p){if(!horaOk(p[0]))e.push(p[1]+': usa el formato de 24 horas HH:MM (por ejemplo 14:30)')});
   if(!$('f_img').checked)e.push('Declaración sobre las autorizaciones de uso de imágenes');
   showErrs('errs2',e);
   if(e.length){$('out2').hidden=true;$('errs2').scrollIntoView({behavior:'smooth'});return}

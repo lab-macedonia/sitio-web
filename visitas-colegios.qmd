@@ -74,8 +74,8 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
       <div class="vc-row">
         <div><label for="fact">Fecha de la actividad</label><input type="date" id="fact"></div>
         <div class="vc-row vc-row--tight">
-          <div><label for="hini">Desde</label><input type="time" id="hini"></div>
-          <div><label for="hfin">Hasta</label><input type="time" id="hfin"></div>
+          <div><label for="hini">Desde</label><input type="text" class="vc-time" id="hini" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
+          <div><label for="hfin">Hasta</label><input type="text" class="vc-time" id="hfin" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
         </div>
       </div>
       <div id="plazo" aria-live="polite"></div>
@@ -85,13 +85,13 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
       <legend>III. Espacios y recursos que solicita</legend>
       <label class="vc-chk"><input type="checkbox" id="c_lab"><span>Laboratorio</span></label>
       <div class="vc-sub" id="s_lab" hidden>
-        <label for="lab_txt">Laboratorio que desea utilizar y horario</label>
+        <label for="lab_txt">Laboratorio que desea utilizar y horario <span class="vc-opt">(opcional)</span></label>
         <textarea id="lab_txt"></textarea>
       </div>
 
       <label class="vc-chk"><input type="checkbox" id="c_sala"><span>Sala de clases</span></label>
       <div class="vc-sub" id="s_sala" hidden>
-        <label for="sala_txt">Sala que desea utilizar y horario</label>
+        <label for="sala_txt">Sala que desea utilizar y horario <span class="vc-opt">(opcional)</span></label>
         <textarea id="sala_txt"></textarea>
       </div>
 
@@ -110,17 +110,17 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
       <label class="vc-chk"><input type="checkbox" id="c_est"><span>Estacionamiento</span></label>
       <div class="vc-sub" id="s_est" hidden>
         <p class="vc-note">Se avisa a portería con anticipación (por ejemplo, si los estudiantes llegan en bus).</p>
-        <label for="transp">Tipo de transporte</label>
+        <label for="transp">Tipo de transporte <span class="vc-opt">(opcional)</span></label>
         <input type="text" id="transp" placeholder="Ej.: bus, minibús, vehículos particulares">
         <div class="vc-row">
-          <div><label for="hllega">Hora aproximada de llegada</label><input type="time" id="hllega"></div>
-          <div><label for="hsale">Hora aproximada de salida</label><input type="time" id="hsale"></div>
+          <div><label for="hllega">Hora aproximada de llegada <span class="vc-opt">(opcional, 24 h)</span></label><input type="text" class="vc-time" id="hllega" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
+          <div><label for="hsale">Hora aproximada de salida <span class="vc-opt">(opcional, 24 h)</span></label><input type="text" class="vc-time" id="hsale" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
         </div>
       </div>
 
       <label class="vc-chk"><input type="checkbox" id="c_otro"><span>Otros requerimientos</span></label>
       <div class="vc-sub" id="s_otro" hidden>
-        <label for="otro_txt">Indique cualquier otro requerimiento</label>
+        <label for="otro_txt">Indique cualquier otro requerimiento <span class="vc-opt">(opcional)</span></label>
         <textarea id="otro_txt"></textarea>
       </div>
     </fieldset>
@@ -163,8 +163,8 @@ Al terminar la **solicitud (pestaña 1)**, la envías directamente desde esta p�
       <div class="vc-row">
         <div><label for="f_fecha">Fecha</label><input type="date" id="f_fecha"></div>
         <div class="vc-row vc-row--tight">
-          <div><label for="f_hini">Desde</label><input type="time" id="f_hini"></div>
-          <div><label for="f_hfin">Hasta</label><input type="time" id="f_hfin"></div>
+          <div><label for="f_hini">Desde</label><input type="text" class="vc-time" id="f_hini" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
+          <div><label for="f_hfin">Hasta</label><input type="text" class="vc-time" id="f_hfin" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
         </div>
       </div>
       <label for="f_act">Actividad</label><input type="text" id="f_act">

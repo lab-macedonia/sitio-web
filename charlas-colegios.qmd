@@ -82,8 +82,8 @@ Al terminar, puedes **enviar la solicitud directamente** al laboratorio desde es
       <div><label for="f2">Fecha alternativa <span class="vc-opt">(opcional)</span></label><input type="date" id="f2"></div>
     </div>
     <div class="vc-row">
-      <div><label for="hini">Horario desde</label><input type="time" id="hini"></div>
-      <div><label for="hfin">Horario hasta</label><input type="time" id="hfin"></div>
+      <div><label for="hini">Horario desde</label><input type="text" class="vc-time" id="hini" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
+      <div><label for="hfin">Horario hasta</label><input type="text" class="vc-time" id="hfin" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Hora en formato de 24 horas, por ejemplo 09:30 o 14:00"></div>
     </div>
   </fieldset>
 
